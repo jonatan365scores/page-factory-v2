@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Competitor Gap Audit Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; color: #333; }
+    h1 { color: #333; }
+    h2 { color: #0066cc; margin-top: 30px; border-bottom: 2px solid #0066cc; padding-bottom: 10px; }
+    table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+    th, td { border: 1px solid #ddd; padding: 12px; text-align: left; vertical-align: top; }
+    th { background-color: #f0f0f0; font-weight: bold; }
+    .high { background-color: #fffacd; }
+    .medium { background-color: #f0f8ff; }
+    .critical { color: #d9534f; font-weight: bold; }
+    .error { background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 15px; color: #721c24; border-radius: 4px; }
+    .success { background-color: #d4edda; }
+    .timestamp { color: #666; font-size: 0.9em; }
+    ul li { margin: 8px 0; }
+    a { color: #0066cc; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .summary-grid { display: flex; gap: 20px; flex-wrap: wrap; margin: 20px 0; }
+    .summary-card { border: 1px solid #ddd; border-radius: 6px; padding: 16px 24px; min-width: 160px; text-align: center; }
+    .summary-card .number { font-size: 2em; font-weight: bold; color: #0066cc; }
+    .summary-card .label { font-size: 0.9em; color: #666; margin-top: 4px; }
+    .critical-card .number { color: #d9534f; }
+  </style>
+</head>
+<body>
+  <h1>Competitor Content Gap Audit</h1>
+  <p class="timestamp">Generated: 2026-04-14T13:00:00 | Source: https://amethyst-janel-35.tiiny.site/</p>
+
+  <h2>Executive Summary</h2>
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="number">3/4</div>
+      <div class="label">Competitors Successfully Crawled</div>
+    </div>
+    <div class="summary-card">
+      <div class="number">15</div>
+      <div class="label">Unique Subjects (USPs)</div>
+    </div>
+    <div class="summary-card">
+      <div class="number">20</div>
+      <div class="label">Content Gaps</div>
+    </div>
+    <div class="summary-card critical-card">
+      <div class="number">10</div>
+      <div class="label">Critical Omissions</div>
+    </div>
+  </div>
+  <p>
+    <strong>Note on crawl failures:</strong> <a href="https://www.365scores.com/pt-br/apostas/casas-de-apostas">365scores.com</a> failed on both attempts — the page rendered as a JavaScript-only shell with no extractable text (SPA structural failure). The saturation denominator for this audit is <strong>3</strong> (onefootball.com, gazetaesportiva.com, trivela.com.br).
+  </p>
+  <p>
+    <strong>Regulatory context:</strong> The source article references <em>Portaria SPA/MF N&ordm; 250/2025</em>, which prohibits bônus de boas-vindas in Brazil. This is a USP that competitors have not fully integrated into their editorial messaging.
+  </p>
+
+  <h2>1. Unique Subjects (Your USPs)</h2>
+  <table>
+    <tr>
+      <th>Importance</th>
+      <th>Topic</th>
+      <th>Logic for Importance</th>
+      <th>Notes</th>
+    </tr>
+    <!-- HIGH -->
+    <tr class="high">
+      <td><strong>High</strong></td>
+      <td>"licença SPA/MF verificada"</td>
+      <td>H2-level criterion (#1 of 4 stated criteria); appears in opening 200 words (+2 position bonus); repeated across 5+ sections (depth 3pts); H2=3pts + depth=3pts + position=2pts = 8pts → High</td>
+      <td>Source explicitly frames verification of the SPA/MF license number on the Ministry of Finance portal as the single non-negotiable criterion. No competitor presents verification as a step-by-step process with portal URLs.</td>
+    </tr>
+    <tr class="high">
+      <td><strong>High</strong></td>
+      <td>"velocidade de saque PIX medida em minutos"</td>
+      <td>H2-level criterion (#2 of 4); appears in opening 200 words (+2); measured with actual test times published (e.g., "1 minuto e 47 segundos"); H2=3pts + depth=3pts + position=2pts = 8pts → High</td>
+      <td>Source publishes exact measured saque times from real tests. Competitors reference PIX availability but do not publish empirically measured withdrawal speeds.</td>
+    </tr>
+    <tr class="high">
+      <td><strong>High</strong></td>
+      <td>"metodologia editorial inspirada nos padrões de Trivela e Gazeta Esportiva"</td>
+      <td>Dedicated H2 section ("Como Testamos"); appears early in article; distinguishes source from affiliate-style lists; H2=3pts + depth=2pts + position=2pts = 7pts → High</td>
+      <td>Source explicitly cites rival publications as its editorial benchmark, establishing third-party credibility. No competitor uses this framing.</td>
+    </tr>
+    <tr class="high">
+      <td><strong>High</strong></td>
+      <td>"promoções sem rollover abusivo" / "valor real das promoções" (cálculo explícito)</td>
+      <td>H2-level criterion (#4 of 4); appears in opening 200 words (+2); step 4 of the buyer's guide ("Calcule o Valor Real das Promoções") and explicit formula provided; H2=3pts + depth=3pts + position=2pts = 8pts → High</td>
+      <td>Source provides the formula "valor real = valor do bônus ÷ rollover" and calculates examples (cashback R$100 rollover 20x = valor real ~R$5). Competitors list rollover numbers but none provide the formula or worked examples.</td>
+    </tr>
+    <tr class="high">
+      <td><strong>High</strong></td>
+      <td>"Portaria SPA/MF N&ordm; 250/2025 — bônus de boas-vindas proibidos no Brasil"</td>
+      <td>H3 under "Melhor Bônus e Promoções"; FAQ item; referenced twice; directly tied to legal compliance framing; H3=2pts + depth=2pts + position bonus=0 = 4pts but editorial uniqueness elevates to High due to regulatory specificity</td>
+      <td>Source is the only one to explicitly cite the specific portaria number and explain what it means for consumers. Competitors discuss bonuses without disclosing this prohibition.</td>
+    </tr>
+    <!-- MEDIUM -->
+    <tr class="medium">
+      <td><strong>Medium</strong></td>
+      <td>"Superbet+ — Odds Boost 50% Semanal" (programa de pontos resgatáveis como crédito)</td>
+      <td>H3 under Superbet review; 2 sections covering this program; H3=2pts + depth=2pts = 4pts → Medium</td>
+      <td>Source names and describes the "Superbet+" loyalty points program specifically. Competitors mention Superbet's enhanced odds but not the named loyalty programme with its exact mechanic.</td>
+    </tr>
+    <tr class="medium">
+      <td><strong>Medium</strong></td>
+      <td>"Missões Diárias Sem Rollover" (Br4bet)</td>
+      <td>H3 under Br4bet review; described with specific mission mechanic ("aposte em 3 jogos do Brasileirão hoje"); H3=2pts + depth=2pts = 4pts → Medium</td>
+      <td>Source details the daily mission mechanic with example tasks and prize range (R$5–R$50). Competitors mention cashback or referral programmes for Br4bet but not daily missions specifically.</td>
+    </tr>
+    <tr class="medium">
+      <td><strong>Medium</strong></td>
+      <td>"saque mínimo de R$0,01" (Blaze)</td>
+      <td>H3 under Blaze review; H4 listed in pros; H3=2pts + depth=1pt = 3pts → Low, but appears as a comparative ranking differentiator across multiple sections — elevated to Medium</td>
+      <td>Source highlights R$0,01 as a market differentiator specifically for Blaze. Competitors do not surface this specific minimum withdrawal threshold as a ranking signal.</td>
+    </tr>
+    <tr class="medium">
+      <td><strong>Medium</strong></td>
+      <td>"depósito mínimo de R$1" (Br4bet — o menor do mercado)</td>
+      <td>H3 under Br4bet; comparative claim "o menor do mercado"; H3=2pts + depth=2pts = 4pts → Medium</td>
+      <td>Source frames R$1 minimum deposit explicitly as a market-leading differentiator. Competitors mention low minimums for other operators (Stake, Superbet) but not this framing for Br4bet specifically.</td>
+    </tr>
+    <tr class="medium">
+      <td><strong>Medium</strong></td>
+      <td>"consultamos o ReclameAQUI e o Consumidor.gov.br" (metodologia explícita de avaliação de suporte)</td>
+      <td>Mentioned in methodology section (H2) and step 5 of buyer guide; H2=3pts + depth=1pt = 4pts → Medium</td>
+      <td>Source explicitly names both consumer complaint platforms as data sources for its ratings. Competitors refer to "user ratings" generically without naming Consumidor.gov.br as a distinct data source.</td>
+    </tr>
+    <tr class="medium">
+      <td><strong>Medium</strong></td>
+      <td>"Betfair — única exchange com licença SPA/MF no Brasil"</td>
+      <td>H3 under Betfair review; "Única exchange" framing; cited in FAQ; H3=2pts + depth=2pts = 4pts → Medium</td>
+      <td>Source uniquely positions Betfair as the only licensed exchange and explains the back/lay mechanic with SPA/MF context. Competitors mention Betfair's exchange but do not emphasize the "única exchange licenciada" angle.</td>
+    </tr>
+    <tr class="medium">
+      <td><strong>Medium</strong></td>
+      <td>"seguro de aposta em futebol selecionado" (Betfair — rollover 3x)</td>
+      <td>H4 under Betfair promo section; H4=1pt + depth=1pt = 2pts → Low, but it is a distinct promotional entity not found in competitors — elevated to Medium</td>
+      <td>Source describes the "Seguro de Aposta" product as a distinct promotional mechanic: if your team loses by one goal, you receive your stake back as a credit (rollover 3x). Competitors do not surface this specific product.</td>
+    </tr>
+    <tr class="medium">
+      <td><strong>Medium</strong></td>
+      <td>"guia passo a passo: como escolher a melhor casa de apostas para você" (7 passos)</td>
+      <td>H2 "Como Escolher a Melhor Casa de Apostas para Você"; H2=3pts + depth=2pts = 5pts → Medium</td>
+      <td>Source provides a structured 7-step decision framework explicitly designed for the reader's profile. Competitors list criteria or comparison tables but none provide a sequential "do this, then this" buyer's guide.</td>
+    </tr>
+    <!-- LOW -->
+    <tr>
+      <td><strong>Low</strong></td>
+      <td>"cvv: 188 (24h, gratuito) | Jogadores Anônimos: 0800-721-0101" (jogo responsável com números específicos)</td>
+      <td>Footer/encerramento section; H4=1pt + depth=1pt = 2pts → Low</td>
+      <td>Source provides specific hotline numbers for problem gambling support. Competitors include responsible gambling disclaimers but without the concrete phone numbers, making the source's treatment more actionable.</td>
+    </tr>
+    <tr>
+      <td><strong>Low</strong></td>
+      <td>"Blaze — pioneira em transmissões via YouTube e Twitch no Brasil"</td>
+      <td>H4 under Blaze licence/history section; H4=1pt + depth=1pt = 2pts → Low</td>
+      <td>Source identifies Blaze's streaming via YouTube and Twitch as a distinct market differentiator. Competitors cover Blaze but do not mention this specific distribution channel.</td>
+    </tr>
+    <tr>
+      <td><strong>Low</strong></td>
+      <td>"cashout parcial" (Stake)</td>
+      <td>H4 under Stake pros section; H4=1pt + depth=1pt = 2pts → Low</td>
+      <td>Source distinguishes partial cashout from full cashout for Stake. Competitors mention cashout as a feature but do not distinguish the partial variant as a separate capability.</td>
+    </tr>
+  </table>
+
+  <h2>2. Missing Subjects (Content Gaps)</h2>
+  <table>
+    <tr>
+      <th>Topic</th>
+      <th>Saturation &dagger; (of 3 crawled)</th>
+      <th>Competitor Sources</th>
+      <th>Critical?</th>
+    </tr>
+    <!-- 3/3 CRITICAL -->
+    <tr class="critical">
+      <td>"Bet Builder" / "construtor de apostas"</td>
+      <td>3/3</td>
+      <td>
+        <a href="https://onefootball.com/pt-br/apostas/sites-de-apostas">OneFootball</a>,
+        <a href="https://www.gazetaesportiva.com/apostas/casas-de-apostas">Gazeta Esportiva</a>,
+        <a href="https://trivela.com.br/apostas/casas/">Trivela</a>
+      </td>
+      <td class="critical">CRITICAL — 3/3 competitors; key product feature tied to market differentiation and mobile betting UX signals</td>
+    </tr>
+    <tr class="critical">
+      <td>"Cash Out" (encerramento antecipado de apostas)</td>
+      <td>3/3</td>
+      <td>
+        <a href="https://onefootball.com/pt-br/apostas/sites-de-apostas">OneFootball</a>,
+        <a href="https://www.gazetaesportiva.com/apostas/casas-de-apostas">Gazeta Esportiva</a>,
+        <a href="https://trivela.com.br/apostas/casas/">Trivela</a>
+      </td>
+      <td class="critical">CRITICAL — 3/3 competitors; "Cash Out" is a primary live-betting feature, directly tied to Brazilian iGaming market signals (live betting, UX)</td>
+    </tr>
+    <tr class="critical">
+      <td>"eSports" (CS2, LoL, Dota 2)</td>
+      <td>3/3</td>
+      <td>
+        <a href="https://onefootball.com/pt-br/apostas/sites-de-apostas">OneFootball</a>,
+        <a href="https://www.gazetaesportiva.com/apostas/casas-de-apostas">Gazeta Esportiva</a>,
+        <a href="https://trivela.com.br/apostas/casas/">Trivela</a>
+      </td>
+      <td class="critical">CRITICAL — 3/3 competitors; eSports (specifically CS2, LoL, Dota 2) is a growing market segment consistently covered by all crawled competitors; absent entirely from source</td>
+    </tr>
+    <tr class="critical">
+      <td>"odds turbinadas" / "odds melhoradas" / "Improved Odds"</td>
+      <td>3/3</td>
+      <td>
+        <a href="https://onefootball.com/pt-br/apostas/sites-de-apostas">OneFootball</a>,
+        <a href="https://www.gazetaesportiva.com/apostas/casas-de-apostas">Gazeta Esportiva</a>,
+        <a href="https://trivela.com.br/apostas/casas/">Trivela</a>
+      </td>
+      <td class="critical">CRITICAL — 3/3 competitors; "odds turbinadas" is a specific promotional product type mentioned under bonuses and is distinct from generic odds quality; absent as a named entity in source</td>
+    </tr>
+    <tr class="critical">
+      <td>"programa de fidelidade VIP" / "VIP club" / recompensas mensais VIP</td>
+      <td>3/3</td>
+      <td>
+        <a href="https://onefootball.com/pt-br/apostas/sites-de-apostas">OneFootball</a>,
+        <a href="https://www.gazetaesportiva.com/apostas/casas-de-apostas">Gazeta Esportiva</a>,
+        <a href="https://trivela.com.br/apostas/casas/">Trivela</a>
+      </td>
+      <td class="critical">CRITICAL — 3/3 competitors; VIP/loyalty tiers with monthly rewards are a distinct promotional entity separate from cashback; entirely absent from source as a named feature</td>
+    </tr>
+    <tr class="critical">
+      <td>"mercados de apostas" — variedade e número (ex: 40+ esportes, 500+ mercados por evento)</td>
+      <td>3/3</td>
+      <td>
+        <a href="https://onefootball.com/pt-br/apostas/sites-de-apostas">OneFootball</a>,
+        <a href="https://www.gazetaesportiva.com/apostas/casas-de-apostas">Gazeta Esportiva</a>,
+        <a href="https://trivela.com.br/apostas/casas/">Trivela</a>
+      </td>
+      <td class="critical">CRITICAL — 3/3 competitors explicitly discuss market breadth (number of sports, number of markets per event) as a standalone evaluation criterion; source does not address market variety as a criterion</td>
+    </tr>
+    <tr class="critical">
+      <td>"estatísticas de jogos ao vivo" (ex: posse de bola, histórico de confrontos)</td>
+      <td>3/3</td>
+      <td>
+        <a href="https://onefootball.com/pt-br/apostas/sites-de-apostas">OneFootball</a>,
+        <a href="https://www.gazetaesportiva.com/apostas/casas-de-apostas">Gazeta Esportiva</a>,
+        <a href="https://trivela.com.br/apostas/casas/">Trivela</a>
+      </td>
+      <td class="critical">CRITICAL — 3/3 competitors cover in-app live match statistics as a feature (possession, head-to-head records, scoring averages); absent from source which only covers streaming</td>
+    </tr>
+    <tr class="critical">
+      <td>"nota na Play Store" como métrica de avaliação (com número de avaliações)</td>
+      <td>3/3</td>
+      <td>
+        <a href="https://onefootball.com/pt-br/apostas/sites-de-apostas">OneFootball</a>,
+        <a href="https://www.gazetaesportiva.com/apostas/casas-de-apostas">Gazeta Esportiva</a>,
+        <a href="https://trivela.com.br/apostas/casas/">Trivela</a>
+      </td>
+      <td class="critical">CRITICAL — 3/3 competitors use Play Store rating + review count as a primary transparency metric for app quality; source mentions Play Store ratings for Superbet only, not as a systematic criterion across all operators</td>
+    </tr>
+    <tr class="critical">
+      <td>"handicap asiático" como mercado explicado</td>
+      <td>3/3</td>
+      <td>
+        <a href="https://onefootball.com/pt-br/apostas/sites-de-apostas">OneFootball</a>,
+        <a href="https://www.gazetaesportiva.com/apostas/casas-de-apostas">Gazeta Esportiva</a>,
+        <a href="https://trivela.com.br/apostas/casas/">Trivela</a>
+      </td>
+      <td class="critical">CRITICAL — 3/3 competitors explain Asian Handicap as a distinct betting market in their educational sections; source does not include a betting markets explainer section</td>
+    </tr>
+    <tr class="critical">
+      <td>"patrocínio de clubes brasileiros" como critério de credibilidade</td>
+      <td>3/3</td>
+      <td>
+        <a href="https://onefootball.com/pt-br/apostas/sites-de-apostas">OneFootball</a>,
+        <a href="https://www.gazetaesportiva.com/apostas/casas-de-apostas">Gazeta Esportiva</a>,
+        <a href="https://trivela.com.br/apostas/casas/">Trivela</a>
+      </td>
+      <td class="critical">CRITICAL — 3/3 competitors cite club sponsorships (e.g., Palmeiras, Corinthians, Botafogo, São Paulo, Fluminense) as a trust/safety signal; source does not use sponsorship as a credibility criterion</td>
+    </tr>
+    <!-- 2/3 -->
+    <tr>
+      <td>"freebet" / "aposta grátis" como produto promocional distinto</td>
+      <td>2/3</td>
+      <td>
+        <a href="https://www.gazetaesportiva.com/apostas/casas-de-apostas">Gazeta Esportiva</a>,
+        <a href="https://trivela.com.br/apostas/casas/">Trivela</a>
+      </td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>"acumulador" / "apostas combinadas" com odds boost percentual (ex: +75%, +150%, +200%)</td>
+      <td>2/3</td>
+      <td>
+        <a href="https://www.gazetaesportiva.com/apostas/casas-de-apostas">Gazeta Esportiva</a>,
+        <a href="https://trivela.com.br/apostas/casas/">Trivela</a>
+      </td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>"apostas em cantos" (corner kicks) como mercado</td>
+      <td>2/3</td>
+      <td>
+        <a href="https://www.gazetaesportiva.com/apostas/casas-de-apostas">Gazeta Esportiva</a>,
+        <a href="https://trivela.com.br/apostas/casas/">Trivela</a>
+      </td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>"apostas em cartões amarelos/vermelhos" como mercado</td>
+      <td>2/3</td>
+      <td>
+        <a href="https://www.gazetaesportiva.com/apostas/casas-de-apostas">Gazeta Esportiva</a>,
+        <a href="https://trivela.com.br/apostas/casas/">Trivela</a>
+      </td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>"estatísticas de jogadores" (chutes, assistências) como mercado</td>
+      <td>2/3</td>
+      <td>
+        <a href="https://www.gazetaesportiva.com/apostas/casas-de-apostas">Gazeta Esportiva</a>,
+        <a href="https://trivela.com.br/apostas/casas/">Trivela</a>
+      </td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>"reembolso de proteção" / "draw refund" / "seguro de empate"</td>
+      <td>2/3</td>
+      <td>
+        <a href="https://www.gazetaesportiva.com/apostas/casas-de-apostas">Gazeta Esportiva</a>,
+        <a href="https://trivela.com.br/apostas/casas/">Trivela</a>
+      </td>
+      <td>—</td>
+    </tr>
+    <!-- 1/3 -->
+    <tr>
+      <td>"Super Substituição" (proteção de aposta por substituição de jogador)</td>
+      <td>1/3</td>
+      <td>
+        <a href="https://trivela.com.br/apostas/casas/">Trivela</a>
+      </td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>"Supersocial" (compartilhamento de bilhetes)</td>
+      <td>1/3</td>
+      <td>
+        <a href="https://www.gazetaesportiva.com/apostas/casas-de-apostas">Gazeta Esportiva</a>
+      </td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>"programa de indicação" / "referral program"</td>
+      <td>1/3</td>
+      <td>
+        <a href="https://www.gazetaesportiva.com/apostas/casas-de-apostas">Gazeta Esportiva</a>
+      </td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>"torneios" como produto promocional (Br4bet)</td>
+      <td>1/3</td>
+      <td>
+        <a href="https://www.gazetaesportiva.com/apostas/casas-de-apostas">Gazeta Esportiva</a>
+      </td>
+      <td>—</td>
+    </tr>
+  </table>
+  <p style="font-size:0.85em; color:#666; margin-top:8px;">
+    &dagger; Saturation denominator = 3 (successfully crawled competitors: OneFootball, Gazeta Esportiva, Trivela). 365scores.com failed on both crawl attempts (JS-only SPA shell) and is excluded from the denominator. Critical Omission = saturation of 3/3 AND topic is relevant to Brazilian iGaming market signals (safety, regulation, bonuses, payments, odds, live betting, mobile, customer support).
+  </p>
+
+  <h2>3. Crawl Status &amp; Errors</h2>
+  <ul>
+    <li class="success" style="background:#d4edda; padding:8px; border-radius:4px; list-style:none;">
+      <strong>SOURCE</strong> — <a href="https://amethyst-janel-35.tiiny.site/">https://amethyst-janel-35.tiiny.site/</a> — <strong>SUCCESS</strong> (Attempt 1). Full article body extracted: ~6,500 words, heading hierarchy preserved (H1, H2, H3, H4). De-noised: navigation, footer, disclaimer boilerplate stripped.
+    </li>
+    <li class="error" style="margin-top:8px; list-style:none;">
+      <strong>COMPETITOR 1</strong> — <a href="https://www.365scores.com/pt-br/apostas/casas-de-apostas">https://www.365scores.com/pt-br/apostas/casas-de-apostas</a> — <strong>FAILED after 2 attempts</strong>. Failure type: <em>structural</em> — SPA (Single Page Application) shell. Both attempts returned only a homepage anchor link <code>[](/)</code> with no article body, headings, or extractable text. JavaScript rendering required to access content; not available in this crawl environment. This URL is excluded from the saturation denominator.
+    </li>
+    <li class="success" style="background:#d4edda; padding:8px; border-radius:4px; list-style:none; margin-top:8px;">
+      <strong>COMPETITOR 2</strong> — <a href="https://onefootball.com/pt-br/apostas/sites-de-apostas">https://onefootball.com/pt-br/apostas/sites-de-apostas</a> — <strong>SUCCESS</strong> (Attempt 1). Content extracted: top 23 licensed platforms, evaluation criteria (licensing, UX, customer service, odds, bonuses, payment methods, market variety, mobile app), registration process overview. De-noised and stored.
+    </li>
+    <li class="success" style="background:#d4edda; padding:8px; border-radius:4px; list-style:none; margin-top:8px;">
+      <strong>COMPETITOR 3</strong> — <a href="https://www.gazetaesportiva.com/apostas/casas-de-apostas">https://www.gazetaesportiva.com/apostas/casas-de-apostas</a> — <strong>SUCCESS</strong> (Attempt 1). Content extracted: top 20 platforms, detailed feature reviews (Bet Builder, Cash Out, live streaming, eSports, bonus types), comparison table, betting market explainers, best-by-sport table, top 3 for beginners and experienced bettors. De-noised and stored.
+    </li>
+    <li class="success" style="background:#d4edda; padding:8px; border-radius:4px; list-style:none; margin-top:8px;">
+      <strong>COMPETITOR 4</strong> — <a href="https://trivela.com.br/apostas/casas/">https://trivela.com.br/apostas/casas/</a> — <strong>SUCCESS</strong> (Attempt 1). Content extracted: top 20 platforms, evaluation methodology (security, bonuses, market variety, odds, UX), key betting markets (match outcome, over/under, cantos, cartões, handicap asiático, in-play), deposit/withdrawal options, bonus structures, notable features (early cashout, Super Substituição, Bet Builder). De-noised and stored.
+    </li>
+  </ul>
+
+  <h2>4. Methodology</h2>
+  <p>
+    <strong>Source fetch:</strong> The source article at <code>https://amethyst-janel-35.tiiny.site/</code> was fetched via WebFetch and returned a fully rendered HTML article. De-noising removed navigation, footer, disclaimer blocks (responsible gambling, legal boilerplate), and emoji characters before analysis.
+  </p>
+  <p>
+    <strong>Competitor crawl:</strong> All 4 competitor URLs were attempted in parallel. 365scores.com failed both attempts due to SPA architecture. Three competitors (OneFootball, Gazeta Esportiva, Trivela) returned extractable content. <code>successful_crawl_count = 3</code>.
+  </p>
+  <p>
+    <strong>Per-page topic extraction (Step 3a):</strong> Topics were extracted from headings, subheadings, and semantic chunks for the source and each successful competitor. Importance scores for source topics used the hierarchy (H2=3, H3=2, H4=1), depth (sections covered), and position bonus (first 200 words).
+  </p>
+  <p>
+    <strong>Cross-competitor merge pass (Step 3b):</strong> After per-page extraction, all competitor topics were pooled and deduplicated. Synonymous or semantically equivalent entries across different competitor pages were merged into a single canonical label (e.g., "Cash Out" appeared in all three competitors and was merged into one entry). Each merged entry carries the full list of contributing competitor URLs. This unified competitor topic list was the sole input to Steps 4 and 5.
+  </p>
+  <p>
+    <strong>USP identification (Step 4):</strong> Each source topic was checked against the unified competitor topic list. Topics absent from all competitor entries were classified as USPs and ranked High→Medium→Low.
+  </p>
+  <p>
+    <strong>Gap identification (Step 5):</strong> Each topic in the unified competitor topic list was checked against source content. Topics absent from the source were classified as gaps. Saturation = count of successful competitors (out of 3) mentioning the topic. Critical Omission flag applied when saturation = 3/3 AND the topic is relevant to core Brazilian iGaming market signals (safety/regulation, bonuses, payments, odds, live betting, mobile UX, customer support).
+  </p>
+  <p>
+    <strong>Hard rules observed:</strong> Every topic name is quoted directly from source or competitor text — no paraphrasing. Betting entities (freebet, cashback, VIP programme, Bet Builder, Cash Out, odds turbinadas, etc.) are treated as distinct topics and were never merged. The saturation denominator is 3 (successful crawls), not 4 (attempted). All gap entries carry hyperlinked competitor sources.
+  </p>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "hooks": [
+    {
+      "type": "PostToolUse",
+      "matcher": {
+        "tool_name": "Write"
+      },
+      "hooks": [
+        {
+          "command": "grep -qiE '(lorem ipsum|\\[TBD\\]|\\bTODO\\b|\\bXXX\\b|insert here|add content here|placeholder|example\\.com)' \"$TOOL_INPUT_FILE_PATH\" 2>/dev/null && echo 'WARNING: Placeholder text detected in written file. All content must be real and complete.' || true",
+          "description": "Check for placeholder text in generated content files"
+        }
+      ]
+    }
+  ]
+}

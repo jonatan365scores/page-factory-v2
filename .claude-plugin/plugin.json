@@ -1,0 +1,12 @@
+{
+  "name": "page-factory-v2",
+  "version": "1.0.0",
+  "description": "Page Factory V2 — Semantic competitor content gap auditor. Compares a local HTML article against live competitor pages and produces a structured USP and gap analysis report.",
+  "author": "BZ Team",
+  "skills": [
+    "skills/semantic-audit-patterns",
+    "skills/seo-guidelines",
+    "skills/bz-content-style",
+    "skills/brazil-betting-market"
+  ]
+}

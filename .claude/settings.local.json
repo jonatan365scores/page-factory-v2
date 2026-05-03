@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:sites-de-apostas.net)",
+      "WebFetch(domain:gazetaesportiva.com)",
+      "WebFetch(domain:metropoles.com)",
+      "WebFetch(domain:lance.com.br)",
+      "WebFetch(domain:trivela.com.br)",
+      "WebFetch(domain:www.reclameaqui.com.br)",
+      "WebFetch(domain:www.reddit.com)",
+      "WebFetch(domain:365scores.com)",
+      "WebFetch(domain:onefootball.com)",
+      "WebFetch(domain:www.gazetaesportiva.com)",
+      "WebFetch(domain:www.lance.com.br)"
+    ]
+  }
+}

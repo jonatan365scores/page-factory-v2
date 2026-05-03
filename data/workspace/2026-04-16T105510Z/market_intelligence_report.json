@@ -1,0 +1,321 @@
+{
+  "status": "approved",
+  "run_id": "2026-04-16T105510Z",
+  "market_intent": "Best betting sites in Brazil",
+  "location": "Brazil",
+  "source_legend": {
+    "1": "https://sites-de-apostas.net/",
+    "2": "http://www.gazetaesportiva.com/apostas/",
+    "3": "https://metropoles.com/apostas/",
+    "4": "https://lance.com.br/apostas/",
+    "5": "https://trivela.com.br/apostas/",
+    "6": "https://www.reclameaqui.com.br/empresa/betano/lista-reclamacoes/",
+    "7": "https://www.reddit.com/r/apostasesportivas/",
+    "8": "https://365scores.com/pt-br/apostas/casas-de-apostas",
+    "9": "https://onefootball.com/pt-br/apostas/sites-de-apostas"
+  },
+  "scraping_results": [
+    {
+      "source_id": 1,
+      "url": "https://sites-de-apostas.net/",
+      "status": "success",
+      "failure_type": null,
+      "note": "40+ operators listed. 99/100 rating card system. Tipster profiles and education section."
+    },
+    {
+      "source_id": 2,
+      "url": "http://www.gazetaesportiva.com/apostas/",
+      "status": "success",
+      "failure_type": null,
+      "note": "Redirected from https. 3 featured operators with star ratings. Championship standings with live data."
+    },
+    {
+      "source_id": 3,
+      "url": "https://metropoles.com/apostas/",
+      "status": "success",
+      "failure_type": null,
+      "note": "5 operators listed. Heavy use of promo codes (BETMETRO, METROVIP). Responsible gambling prominent."
+    },
+    {
+      "source_id": 4,
+      "url": "https://lance.com.br/apostas/",
+      "status": "failed_after_2_tries",
+      "failure_type": "HTTP_ERROR_404",
+      "note": "Both https://lance.com.br/apostas/ and https://www.lance.com.br/apostas/ returned 404. Page may have moved or been unpublished."
+    },
+    {
+      "source_id": 5,
+      "url": "https://trivela.com.br/apostas/",
+      "status": "success",
+      "failure_type": null,
+      "note": "14+ operators listed. GPWA certification badge. Referral codes emphasized (TRVMAX, VIP365). March 2026 rankings."
+    },
+    {
+      "source_id": 6,
+      "url": "https://www.reclameaqui.com.br/empresa/betano/lista-reclamacoes/",
+      "status": "failed_after_2_tries",
+      "failure_type": "STRUCTURAL_BLOCK",
+      "note": "403 on both attempts. ReclameAQUI blocks automated access. Pain points sourced from brazil-betting-market skill FAQ seeds instead."
+    },
+    {
+      "source_id": 7,
+      "url": "https://www.reddit.com/r/apostasesportivas/",
+      "status": "failed_after_2_tries",
+      "failure_type": "STRUCTURAL_BLOCK",
+      "note": "Reddit blocks Claude Code fetch entirely. Sentiment sourced from brazil-betting-market skill FAQ seeds instead."
+    },
+    {
+      "source_id": 8,
+      "url": "https://365scores.com/pt-br/apostas/casas-de-apostas",
+      "status": "failed_after_2_tries",
+      "failure_type": "EMPTY_BODY",
+      "note": "Both attempts returned empty body. Page is JS-rendered (SPA) — no content extractable without a headless browser."
+    },
+    {
+      "source_id": 9,
+      "url": "https://onefootball.com/pt-br/apostas/sites-de-apostas",
+      "status": "success",
+      "failure_type": null,
+      "note": "23 operators listed with SPA license numbers. Full comparison table. Best widget coverage of all sources."
+    }
+  ],
+  "successful_crawl_count": 5,
+  "consolidated_specs": {
+    "compliance_requirements": [
+      {
+        "item": "SPA/MF authorization badge — display operator licence number from Secretaria de Prêmios e Apostas",
+        "found_in": [1, 2, 3, 5, 9],
+        "type": "REGULATORY",
+        "requires_human_review": false,
+        "reference": "Law 14.790/2023"
+      },
+      {
+        "item": "Responsible gambling section — must include 'Jogue com responsabilidade', 18+ notice, and links to CVV (188), Jogadores Anônimos, and SPA/MF",
+        "found_in": [1, 2, 3, 5, 9],
+        "type": "REGULATORY",
+        "requires_human_review": false,
+        "reference": "Law 14.790/2023"
+      },
+      {
+        "item": "18+ age restriction messaging — visible on page, not just footer",
+        "found_in": [2, 3, 5, 9],
+        "type": "REGULATORY",
+        "requires_human_review": false,
+        "reference": "Law 14.790/2023"
+      },
+      {
+        "item": "No welcome bonus promotion — do not use 'bônus de boas-vindas'; use Freebet, Cashback, Odds Boost instead",
+        "found_in": [1, 2, 9],
+        "type": "REGULATORY",
+        "requires_human_review": false,
+        "reference": "Law 14.790/2023; Betano T&Cs"
+      },
+      {
+        "item": "Affiliate disclosure — clear disclosure that the page contains affiliate links",
+        "found_in": [],
+        "type": "REGULATORY",
+        "requires_human_review": false,
+        "reference": "brazil-betting-market skill — Content Compliance Rules",
+        "note": "Not observed in competitor pages but legally required. Treat as mandatory."
+      },
+      {
+        "item": "Credit card prohibition notice — 'não é permitido usar cartão de crédito para apostas'",
+        "found_in": [1],
+        "type": "REGULATORY",
+        "requires_human_review": false,
+        "reference": "Source 1 editorial content"
+      }
+    ],
+    "conversion_drivers": [
+      {
+        "item": "Pix as primary/exclusive payment method — fastest deposit and withdrawal",
+        "found_in": [1, 2, 3, 5, 9],
+        "saturation": "5/5"
+      },
+      {
+        "item": "Cashback promotions — percentage refund on net losses",
+        "found_in": [1, 2, 5, 9],
+        "saturation": "4/5"
+      },
+      {
+        "item": "Expert/editorial star rating system per operator (4.5–5.0 scale)",
+        "found_in": [1, 2, 5, 9],
+        "saturation": "4/5"
+      },
+      {
+        "item": "Promo/bonus codes (códigos promocionais) with partner-specific codes",
+        "found_in": [3, 5, 9],
+        "saturation": "3/5"
+      },
+      {
+        "item": "Palpites (predictions/tips) section to drive repeat visits",
+        "found_in": [1, 2, 5],
+        "saturation": "3/5"
+      },
+      {
+        "item": "Minimum deposit as low as R$1–R$5 highlighted as accessibility signal",
+        "found_in": [5, 9],
+        "saturation": "2/5"
+      },
+      {
+        "item": "Free bet (aposta grátis) promotions",
+        "found_in": [1, 5],
+        "saturation": "2/5"
+      },
+      {
+        "item": "Instant PIX withdrawal ('Saque na hora') as premium operator signal",
+        "found_in": [9],
+        "saturation": "1/5",
+        "note": "High user priority per brazil-betting-market skill but underused by competitors — differentiation opportunity. See conflicts."
+      }
+    ],
+    "must_have_widgets": [
+      {
+        "item": "Operator comparison table — side-by-side columns: SPA/MF licence number, PIX withdrawal speed, minimum deposit, bonus type, star rating",
+        "found_in": [9],
+        "rationale": "Only 1/5 competitors (Onefootball) has a full comparison table. PIX speed comparison is #1 user decision driver (brazil-betting-market skill). Strong differentiation opportunity.",
+        "priority": "HIGH"
+      },
+      {
+        "item": "Star rating cards per operator with score, key benefit, and CTA button",
+        "found_in": [1, 2, 5, 9],
+        "rationale": "4/5 competitors use rating cards. Users expect a credibility signal before clicking through.",
+        "priority": "HIGH"
+      },
+      {
+        "item": "Expandable FAQ section — addressing legality, SPA/MF, PIX timing, KYC, and bonus rules",
+        "found_in": [9],
+        "rationale": "Present in best-performing competitor. Addresses top user anxiety points. Boosts E-E-A-T and FAQ schema eligibility.",
+        "priority": "MEDIUM"
+      },
+      {
+        "item": "Palpites / live predictions feed (today's matches with odds)",
+        "found_in": [1, 2, 5],
+        "rationale": "3/5 competitors use a palpites section to increase session depth and return visits. Football-first market makes this culturally expected.",
+        "priority": "MEDIUM"
+      }
+    ],
+    "search_intent": {
+      "summary": "Users searching for 'Best betting sites in Brazil' are primarily evaluating which SPA/MF-licensed operators offer the fastest Pix withdrawals and most transparent bonus terms. Regulatory legitimacy is the #1 trust filter — users have been burned by unlicensed operators and slow payouts. Secondary drivers are cashback value (welcome bonuses are banned), football market depth, and low minimum deposit accessibility.",
+      "found_in": [1, 2, 3, 5, 9],
+      "skill_source": "brazil-betting-market — User Psyche & Behavioral Patterns"
+    },
+    "pain_points": [
+      {
+        "question": "PIX não creditado na casa de apostas — o que fazer?",
+        "found_in": [],
+        "classification": "UNCOVERED_OPPORTUNITY",
+        "note": "Top complaint on ReclameAQUI per brazil-betting-market skill. Zero competitors address this as editorial content — major trust and SEO gap.",
+        "source_type": "skill_faq_seed"
+      },
+      {
+        "question": "Bônus de boas-vindas são permitidos no Brasil?",
+        "found_in": [],
+        "classification": "UNCOVERED_OPPORTUNITY",
+        "note": "No competitor clearly explains the regulatory ban on welcome bonuses to users. High confusion in the market.",
+        "source_type": "skill_faq_seed"
+      },
+      {
+        "question": "Verificação de identidade (CPF/KYC) está demorando — é normal?",
+        "found_in": [],
+        "classification": "UNCOVERED_OPPORTUNITY",
+        "note": "KYC friction is a known abandonment trigger. No competitor page addresses what to do when KYC stalls.",
+        "source_type": "skill_faq_seed"
+      },
+      {
+        "question": "Quanto tempo demora o saque via PIX?",
+        "found_in": [9],
+        "classification": "COVERED_BY_COMPETITORS",
+        "note": "Onefootball addresses this via 'Saque na hora' messaging. See CONFLICTS — marketing claim vs. real user experience.",
+        "source_type": "skill_faq_seed"
+      },
+      {
+        "question": "Como saber se uma casa de apostas é licenciada pela SPA/MF?",
+        "found_in": [1, 2, 3, 5, 9],
+        "classification": "COVERED_BY_COMPETITORS",
+        "note": "All competitors address licensing. Table with actual SPA/MF licence numbers (as in source 9) is the strongest execution.",
+        "source_type": "scraped"
+      },
+      {
+        "question": "Qual o depósito mínimo para apostar?",
+        "found_in": [5, 9],
+        "classification": "COVERED_BY_COMPETITORS",
+        "source_type": "scraped"
+      },
+      {
+        "question": "Apostas esportivas são legais no Brasil?",
+        "found_in": [1, 2, 3, 5, 9],
+        "classification": "COVERED_BY_COMPETITORS",
+        "source_type": "scraped"
+      },
+      {
+        "question": "Depósito não apareceu na conta — como resolver?",
+        "found_in": [],
+        "classification": "UNCOVERED_OPPORTUNITY",
+        "note": "Common ReclameAQUI complaint (skill data). No competitor provides troubleshooting guidance.",
+        "source_type": "skill_faq_seed"
+      }
+    ],
+    "key_terms": [
+      {
+        "local_term": "fezinha",
+        "competitor_equivalent": "aposta simples / small bet",
+        "usage": "Casual low-stakes bet placed by everyday users",
+        "found_in": [9]
+      },
+      {
+        "local_term": "oddão",
+        "competitor_equivalent": "odds aumentadas / enhanced odds",
+        "usage": "Promotional enhanced odds feature (KTO branding term)",
+        "found_in": [9]
+      },
+      {
+        "local_term": "cotas turbinadas",
+        "competitor_equivalent": "odds boost",
+        "usage": "Boosted odds promotion",
+        "found_in": [9]
+      },
+      {
+        "local_term": "saque na hora",
+        "competitor_equivalent": "instant withdrawal / PIX rápido",
+        "usage": "Instant PIX withdrawal — top trust/conversion signal",
+        "found_in": [9]
+      },
+      {
+        "local_term": "palpites",
+        "competitor_equivalent": "predictions / tips",
+        "usage": "User betting predictions, heavily used across Brazilian affiliate sites",
+        "found_in": [1, 2, 5]
+      },
+      {
+        "local_term": "apostas ao vivo",
+        "competitor_equivalent": "live betting / in-play",
+        "usage": "In-play wagering, mentioned as a feature differentiator",
+        "found_in": [1]
+      },
+      {
+        "local_term": "jogo responsável",
+        "competitor_equivalent": "responsible gambling",
+        "usage": "Mandatory section label per Law 14.790/2023",
+        "found_in": [2, 3, 5, 9]
+      },
+      {
+        "local_term": "casas de apostas",
+        "competitor_equivalent": "betting sites / bookmakers",
+        "usage": "Primary category term — use in H1, H2, and throughout body copy",
+        "found_in": [1, 2, 3, 5, 9]
+      }
+    ]
+  },
+  "conflicts": [
+    {
+      "topic": "PIX withdrawal speed",
+      "source_id_a": 9,
+      "claim_a": "Operators marketed with 'Saque na hora' (instant withdrawal) as a key trust and conversion signal",
+      "source_id_b": "brazil-betting-market skill",
+      "claim_b": "PIX withdrawal delays are the #1 complaint on ReclameAQUI — real user experience frequently contradicts operator marketing claims",
+      "requires_human_review": false,
+      "resolution": "PIX withdrawal time confirmed as a HIGH-PRIORITY subject. Must be covered prominently in the page — it is the #1 user decision driver and #1 complaint trigger. Do NOT use 'instant' or 'saque na hora' as an unqualified claim. Frame as 'up to X minutes' per operator, verified independently. Include a comparison column in the operator table. Address the gap between marketing claims and real user experience in editorial copy."
+    }
+  ]
+}

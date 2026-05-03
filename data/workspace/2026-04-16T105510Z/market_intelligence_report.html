@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Market Intelligence Report — Brazil / Best Betting Sites</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f6f9;
+      color: #2c3e50;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+      color: #fff;
+      padding: 40px 48px 32px;
+    }
+    .header-meta { font-size: 11px; color: #94a3b8; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+    .header h1 { font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+    .header-sub { font-size: 15px; color: #cbd5e1; margin-bottom: 20px; }
+    .header-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+    .pill.green { background: rgba(34,197,94,0.2); border-color: rgba(34,197,94,0.4); color: #86efac; }
+    .pill.red   { background: rgba(239,68,68,0.2);  border-color: rgba(239,68,68,0.4);  color: #fca5a5; }
+    .pill.amber { background: rgba(245,158,11,0.2); border-color: rgba(245,158,11,0.4); color: #fcd34d; }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+
+    /* ── SECTION HEADINGS ── */
+    .section { margin-bottom: 40px; }
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    /* ── STAT CARDS ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .stat-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+      border-top: 3px solid #0f3460;
+    }
+    .stat-card.green { border-top-color: #22c55e; }
+    .stat-card.amber { border-top-color: #f59e0b; }
+    .stat-card.red   { border-top-color: #ef4444; }
+    .stat-card.blue  { border-top-color: #3b82f6; }
+    .stat-number { font-size: 36px; font-weight: 800; color: #1e293b; line-height: 1; }
+    .stat-label  { font-size: 12px; color: #64748b; margin-top: 4px; }
+
+    /* ── EXEC SUMMARY ── */
+    .exec-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 28px 32px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+      margin-bottom: 40px;
+    }
+    .exec-card h2 { font-size: 18px; margin-bottom: 16px; color: #0f3460; }
+
+    .recs-list { list-style: none; }
+    .recs-list li {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid #f1f5f9;
+      align-items: flex-start;
+    }
+    .recs-list li:last-child { border-bottom: none; }
+    .rec-rank {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: #0f3460;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .rec-rank.amber { background: #f59e0b; }
+    .rec-rank.green { background: #22c55e; }
+    .rec-body strong { display: block; font-size: 14px; color: #1e293b; margin-bottom: 3px; }
+    .rec-body span   { font-size: 13px; color: #64748b; }
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    .tag-reg  { background: #fef3c7; color: #92400e; }
+    .tag-conv { background: #dbeafe; color: #1e40af; }
+    .tag-seo  { background: #f0fdf4; color: #166534; }
+    .tag-ux   { background: #fdf4ff; color: #7e22ce; }
+
+    /* ── TABLES ── */
+    .table-wrap { background: #fff; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); overflow: hidden; margin-bottom: 24px; }
+    table { width: 100%; border-collapse: collapse; }
+    thead tr { background: #1e293b; }
+    thead th { color: #e2e8f0; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 12px 16px; text-align: left; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    tbody td { padding: 12px 16px; font-size: 13px; vertical-align: top; border-bottom: 1px solid #f1f5f9; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-reg     { background: #fef3c7; color: #92400e; }
+    .badge-high    { background: #fee2e2; color: #991b1b; }
+    .badge-medium  { background: #fef9c3; color: #854d0e; }
+    .badge-low     { background: #dcfce7; color: #166534; }
+    .badge-ok      { background: #dcfce7; color: #166534; }
+    .badge-fail    { background: #fee2e2; color: #991b1b; }
+    .badge-uncov   { background: #ede9fe; color: #6b21a8; }
+    .badge-cov     { background: #e0f2fe; color: #075985; }
+
+    .sat-bar-wrap { display: flex; align-items: center; gap: 8px; }
+    .sat-bar { height: 6px; border-radius: 3px; background: #e2e8f0; flex: 1; max-width: 80px; }
+    .sat-fill { height: 100%; border-radius: 3px; background: #0f3460; }
+
+    /* ── CRAWL STATUS ── */
+    .crawl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 12px;
+    }
+    .crawl-item {
+      background: #fff;
+      border-radius: 10px;
+      padding: 14px 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .crawl-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+    .crawl-body .crawl-id { font-size: 11px; color: #94a3b8; }
+    .crawl-body .crawl-url { font-size: 12px; font-weight: 600; color: #334155; word-break: break-all; }
+    .crawl-body .crawl-note { font-size: 12px; color: #64748b; margin-top: 3px; }
+    .crawl-body .crawl-err  { font-size: 11px; color: #ef4444; margin-top: 2px; }
+
+    /* ── KEY TERMS ── */
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .term-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      border-left: 4px solid #0f3460;
+    }
+    .term-pt   { font-size: 16px; font-weight: 700; color: #0f3460; margin-bottom: 2px; }
+    .term-en   { font-size: 12px; color: #64748b; margin-bottom: 6px; }
+    .term-usage{ font-size: 12px; color: #475569; }
+
+    /* ── CONFLICT BANNER ── */
+    .conflict-banner {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-left: 5px solid #f97316;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .conflict-banner h4 { color: #c2410c; font-size: 13px; margin-bottom: 6px; }
+    .conflict-banner p  { font-size: 13px; color: #7c2d12; }
+    .conflict-resolution {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 5px solid #22c55e;
+      border-radius: 10px;
+      padding: 14px 20px;
+      font-size: 13px;
+      color: #14532d;
+      margin-top: 8px;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      text-align: center;
+      padding: 24px;
+      color: #94a3b8;
+      font-size: 12px;
+      border-top: 1px solid #e2e8f0;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-meta">Market Intelligence Report &nbsp;·&nbsp; Run ID: 2026-04-16T105510Z</div>
+  <h1>Best Betting Sites in Brazil</h1>
+  <div class="header-sub">Competitive intelligence for the Brazilian sports betting market</div>
+  <div class="header-pills">
+    <span class="pill">📍 Brazil</span>
+    <span class="pill green">✅ Status: Approved</span>
+    <span class="pill">📅 April 16, 2026</span>
+    <span class="pill amber">⚠️ 1 Conflict Resolved</span>
+    <span class="pill red">4 Sources Blocked / 404</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-card green"><div class="stat-number">5</div><div class="stat-label">Sources Successfully Crawled</div></div>
+    <div class="stat-card red">  <div class="stat-number">4</div><div class="stat-label">Sources Failed / Blocked</div></div>
+    <div class="stat-card blue"> <div class="stat-number">6</div><div class="stat-label">Compliance Requirements</div></div>
+    <div class="stat-card blue"> <div class="stat-number">8</div><div class="stat-label">Conversion Drivers Identified</div></div>
+    <div class="stat-card amber"><div class="stat-number">4</div><div class="stat-label">Uncovered FAQ Opportunities</div></div>
+    <div class="stat-card amber"><div class="stat-number">3</div><div class="stat-label">Edge Differentiation Opportunities</div></div>
+  </div>
+
+  <!-- EXECUTIVE SUMMARY -->
+  <div class="exec-card section">
+    <h2>Executive Summary &amp; Top Recommendations</h2>
+    <p style="color:#475569; margin-bottom:20px; font-size:13px;">
+      The Brazilian sports betting market is now regulated under <strong>Law 14.790/2023</strong>. Users are highly attuned to regulatory legitimacy and PIX payment reliability following a wave of unlicensed operators and slow payouts. Trust — not bonus value — is the primary conversion driver. Competitors are uniformly weak on transparent PIX withdrawal data and user-facing troubleshooting content, creating clear differentiation windows.
+    </p>
+
+    <ul class="recs-list">
+      <li>
+        <div class="rec-rank">1</div>
+        <div class="rec-body">
+          <strong>Build a full SPA/MF operator comparison table with per-operator PIX withdrawal SLAs <span class="tag tag-conv">CONVERSION</span><span class="tag tag-ux">UX</span></strong>
+          <span>Only 1 of 5 crawled competitors (Onefootball) includes a comparison table. PIX withdrawal speed is the #1 user decision driver and the #1 ReclameAQUI complaint. A verified, per-operator table (SPA/MF licence number + PIX speed + min. deposit + bonus type + star rating) is the single highest-leverage element on the page. Do NOT use "instant" — frame as "up to X minutes" per operator.</span>
+        </div>
+      </li>
+      <li>
+        <div class="rec-rank">2</div>
+        <div class="rec-body">
+          <strong>Display SPA/MF licence numbers prominently — not just in the footer <span class="tag tag-reg">REGULATORY</span></strong>
+          <span>Law 14.790/2023 mandates the Secretaria de Prêmios e Apostas authorisation badge. All 5 successful competitors display licensing. Showing the actual licence number (as source 9 does) is the strongest trust execution — not just a generic "licensed" badge.</span>
+        </div>
+      </li>
+      <li>
+        <div class="rec-rank">3</div>
+        <div class="rec-body">
+          <strong>Add an FAQ addressing the 4 uncovered user pain points <span class="tag tag-seo">SEO</span><span class="tag tag-conv">CONVERSION</span></strong>
+          <span>Zero competitors address: (1) PIX deposit not credited, (2) welcome bonus ban explained, (3) KYC/CPF delays, (4) deposit not appearing. These are the top ReclameAQUI complaint clusters. Answering them directly builds trust, reduces abandonment, and creates FAQ schema eligibility — a structural SEO advantage.</span>
+        </div>
+      </li>
+      <li>
+        <div class="rec-rank amber">4</div>
+        <div class="rec-body">
+          <strong>Lead with Cashback — never "bônus de boas-vindas" <span class="tag tag-reg">REGULATORY</span><span class="tag tag-conv">CONVERSION</span></strong>
+          <span>Welcome bonuses are banned under Law 14.790/2023. Competitors who still use the phrase risk regulatory action. Use Cashback, Freebet (aposta grátis), and Odds Boost (cotas turbinadas) as the primary promotional hooks — covered by 4/5, 2/5, and 1/5 competitors respectively.</span>
+        </div>
+      </li>
+      <li>
+        <div class="rec-rank amber">5</div>
+        <div class="rec-body">
+          <strong>Add a Palpites section to drive return visits <span class="tag tag-ux">ENGAGEMENT</span></strong>
+          <span>3/5 competitors include a palpites (predictions/tips) feed tied to today's football fixtures. This is culturally expected in the Brazilian market and directly increases session depth and return traffic. Low implementation cost, high engagement impact.</span>
+        </div>
+      </li>
+      <li>
+        <div class="rec-rank green">6</div>
+        <div class="rec-body">
+          <strong>Include a Responsible Gambling section with the required support links <span class="tag tag-reg">REGULATORY</span></strong>
+          <span>Law 14.790/2023 mandates: "Jogue com responsabilidade", 18+ notice (visible on page — not just in footer), and links to CVV (188), Jogadores Anônimos, and SPA/MF. All 5 competitors include this. Omission is a compliance risk and credibility gap.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- COMPLIANCE REQUIREMENTS -->
+  <div class="section">
+    <div class="section-title">Compliance Requirements</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Requirement</th>
+            <th>Type</th>
+            <th>Legal Reference</th>
+            <th>Competitors</th>
+            <th>Review</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>SPA/MF authorization badge — display operator licence number from Secretaria de Prêmios e Apostas</td>
+            <td><span class="badge badge-reg">REGULATORY</span></td>
+            <td>Law 14.790/2023</td>
+            <td>5 / 5</td>
+            <td>✅</td>
+          </tr>
+          <tr>
+            <td>Responsible gambling section — "Jogue com responsabilidade", 18+ notice, CVV (188), Jogadores Anônimos, SPA/MF links</td>
+            <td><span class="badge badge-reg">REGULATORY</span></td>
+            <td>Law 14.790/2023</td>
+            <td>5 / 5</td>
+            <td>✅</td>
+          </tr>
+          <tr>
+            <td>18+ age restriction messaging — visible on page, not just footer</td>
+            <td><span class="badge badge-reg">REGULATORY</span></td>
+            <td>Law 14.790/2023</td>
+            <td>4 / 5</td>
+            <td>✅</td>
+          </tr>
+          <tr>
+            <td>No welcome bonus promotion — do not use "bônus de boas-vindas"; use Freebet, Cashback, Odds Boost instead</td>
+            <td><span class="badge badge-reg">REGULATORY</span></td>
+            <td>Law 14.790/2023; Betano T&amp;Cs</td>
+            <td>3 / 5</td>
+            <td>✅</td>
+          </tr>
+          <tr>
+            <td>Affiliate disclosure — clear disclosure that the page contains affiliate links</td>
+            <td><span class="badge badge-reg">REGULATORY</span></td>
+            <td>Content Compliance Rules</td>
+            <td>0 / 5 <em style="color:#ef4444">(mandatory — legally required despite no competitor compliance)</em></td>
+            <td>✅</td>
+          </tr>
+          <tr>
+            <td>Credit card prohibition notice — "não é permitido usar cartão de crédito para apostas"</td>
+            <td><span class="badge badge-reg">REGULATORY</span></td>
+            <td>Source 1 editorial</td>
+            <td>1 / 5</td>
+            <td>✅</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CONVERSION DRIVERS -->
+  <div class="section">
+    <div class="section-title">Conversion Drivers — Competitor Saturation</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Feature / Driver</th><th>Saturation</th><th>Priority</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Pix as primary/exclusive payment method — fastest deposit and withdrawal</td>
+            <td>
+              <div class="sat-bar-wrap">
+                <div class="sat-bar"><div class="sat-fill" style="width:100%"></div></div>
+                <span>5 / 5</span>
+              </div>
+            </td>
+            <td><span class="badge badge-high">Must Have</span></td>
+          </tr>
+          <tr>
+            <td>Cashback promotions — percentage refund on net losses</td>
+            <td>
+              <div class="sat-bar-wrap">
+                <div class="sat-bar"><div class="sat-fill" style="width:80%"></div></div>
+                <span>4 / 5</span>
+              </div>
+            </td>
+            <td><span class="badge badge-high">Must Have</span></td>
+          </tr>
+          <tr>
+            <td>Expert/editorial star rating system per operator (4.5–5.0 scale)</td>
+            <td>
+              <div class="sat-bar-wrap">
+                <div class="sat-bar"><div class="sat-fill" style="width:80%"></div></div>
+                <span>4 / 5</span>
+              </div>
+            </td>
+            <td><span class="badge badge-high">Must Have</span></td>
+          </tr>
+          <tr>
+            <td>Promo/bonus codes (códigos promocionais) with partner-specific codes</td>
+            <td>
+              <div class="sat-bar-wrap">
+                <div class="sat-bar"><div class="sat-fill" style="width:60%"></div></div>
+                <span>3 / 5</span>
+              </div>
+            </td>
+            <td><span class="badge badge-medium">Recommended</span></td>
+          </tr>
+          <tr>
+            <td>Palpites (predictions/tips) section to drive repeat visits</td>
+            <td>
+              <div class="sat-bar-wrap">
+                <div class="sat-bar"><div class="sat-fill" style="width:60%"></div></div>
+                <span>3 / 5</span>
+              </div>
+            </td>
+            <td><span class="badge badge-medium">Recommended</span></td>
+          </tr>
+          <tr>
+            <td>Minimum deposit as low as R$1–R$5 highlighted as accessibility signal</td>
+            <td>
+              <div class="sat-bar-wrap">
+                <div class="sat-bar"><div class="sat-fill" style="width:40%"></div></div>
+                <span>2 / 5</span>
+              </div>
+            </td>
+            <td><span class="badge badge-medium">Recommended</span></td>
+          </tr>
+          <tr>
+            <td>Free bet (aposta grátis) promotions</td>
+            <td>
+              <div class="sat-bar-wrap">
+                <div class="sat-bar"><div class="sat-fill" style="width:40%"></div></div>
+                <span>2 / 5</span>
+              </div>
+            </td>
+            <td><span class="badge badge-medium">Recommended</span></td>
+          </tr>
+          <tr>
+            <td><strong>⚡ Instant PIX withdrawal ('Saque na hora')</strong> — underused by competitors, high user priority</td>
+            <td>
+              <div class="sat-bar-wrap">
+                <div class="sat-bar"><div class="sat-fill" style="width:20%"></div></div>
+                <span>1 / 5</span>
+              </div>
+            </td>
+            <td><span class="badge badge-high">Differentiation</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MUST-HAVE WIDGETS -->
+  <div class="section">
+    <div class="section-title">Must-Have Widgets</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Widget</th><th>Competitor Coverage</th><th>Rationale</th><th>Priority</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Operator Comparison Table</strong><br/><small>Columns: SPA/MF licence, PIX withdrawal speed, min. deposit, bonus type, star rating</small></td>
+            <td>1 / 5</td>
+            <td>Only Onefootball has a full table. PIX speed comparison is the #1 user decision driver. Strong differentiation opportunity.</td>
+            <td><span class="badge badge-high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td><strong>Star Rating Cards per Operator</strong><br/><small>Score, key benefit, CTA button</small></td>
+            <td>4 / 5</td>
+            <td>4/5 competitors use rating cards. Users expect a credibility signal before clicking through.</td>
+            <td><span class="badge badge-high">HIGH</span></td>
+          </tr>
+          <tr>
+            <td><strong>Expandable FAQ Section</strong><br/><small>Legality, SPA/MF, PIX timing, KYC, bonus rules</small></td>
+            <td>1 / 5</td>
+            <td>Addresses top user anxiety points. Boosts E-E-A-T and FAQ schema eligibility for SEO.</td>
+            <td><span class="badge badge-medium">MEDIUM</span></td>
+          </tr>
+          <tr>
+            <td><strong>Palpites / Live Predictions Feed</strong><br/><small>Today's matches with odds</small></td>
+            <td>3 / 5</td>
+            <td>3/5 competitors use palpites to increase session depth. Culturally expected in Brazil's football-first market.</td>
+            <td><span class="badge badge-medium">MEDIUM</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- USER PAIN POINTS -->
+  <div class="section">
+    <div class="section-title">User Pain Points &amp; FAQ Opportunities</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>User Question</th><th>Classification</th><th>Source Type</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>PIX não creditado na casa de apostas — o que fazer?</td>
+            <td><span class="badge badge-uncov">UNCOVERED OPPORTUNITY</span></td>
+            <td>Top ReclameAQUI complaint — zero competitors address this</td>
+          </tr>
+          <tr>
+            <td>Bônus de boas-vindas são permitidos no Brasil?</td>
+            <td><span class="badge badge-uncov">UNCOVERED OPPORTUNITY</span></td>
+            <td>High user confusion — no competitor explains the regulatory ban</td>
+          </tr>
+          <tr>
+            <td>Verificação de identidade (CPF/KYC) está demorando — é normal?</td>
+            <td><span class="badge badge-uncov">UNCOVERED OPPORTUNITY</span></td>
+            <td>Known KYC abandonment trigger — no competitor page addresses it</td>
+          </tr>
+          <tr>
+            <td>Depósito não apareceu na conta — como resolver?</td>
+            <td><span class="badge badge-uncov">UNCOVERED OPPORTUNITY</span></td>
+            <td>Common ReclameAQUI complaint — no troubleshooting guidance anywhere</td>
+          </tr>
+          <tr>
+            <td>Quanto tempo demora o saque via PIX?</td>
+            <td><span class="badge badge-cov">COVERED — with conflict</span></td>
+            <td>Onefootball addresses via "Saque na hora" — but marketing vs. reality conflict flagged</td>
+          </tr>
+          <tr>
+            <td>Como saber se uma casa de apostas é licenciada pela SPA/MF?</td>
+            <td><span class="badge badge-cov">COVERED BY COMPETITORS</span></td>
+            <td>All 5 competitors address licensing — table with actual licence numbers is strongest</td>
+          </tr>
+          <tr>
+            <td>Qual o depósito mínimo para apostar?</td>
+            <td><span class="badge badge-cov">COVERED BY COMPETITORS</span></td>
+            <td>2 / 5 competitors mention minimum deposit</td>
+          </tr>
+          <tr>
+            <td>Apostas esportivas são legais no Brasil?</td>
+            <td><span class="badge badge-cov">COVERED BY COMPETITORS</span></td>
+            <td>All 5 competitors address legality</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- KEY TERMS -->
+  <div class="section">
+    <div class="section-title">Key Local Terms &amp; Terminology</div>
+    <div class="terms-grid">
+      <div class="term-card">
+        <div class="term-pt">casas de apostas</div>
+        <div class="term-en">betting sites / bookmakers</div>
+        <div class="term-usage">Primary category term — use in H1, H2, and throughout body copy</div>
+      </div>
+      <div class="term-card">
+        <div class="term-pt">saque na hora</div>
+        <div class="term-en">instant withdrawal / PIX rápido</div>
+        <div class="term-usage">Top trust/conversion signal — frame carefully, do not use as unqualified claim</div>
+      </div>
+      <div class="term-card">
+        <div class="term-pt">palpites</div>
+        <div class="term-en">predictions / tips</div>
+        <div class="term-usage">User betting predictions — heavily used across Brazilian affiliate sites</div>
+      </div>
+      <div class="term-card">
+        <div class="term-pt">fezinha</div>
+        <div class="term-en">aposta simples / small bet</div>
+        <div class="term-usage">Casual low-stakes bet placed by everyday users</div>
+      </div>
+      <div class="term-card">
+        <div class="term-pt">cotas turbinadas</div>
+        <div class="term-en">odds boost</div>
+        <div class="term-usage">Boosted odds promotion</div>
+      </div>
+      <div class="term-card">
+        <div class="term-pt">oddão</div>
+        <div class="term-en">odds aumentadas / enhanced odds</div>
+        <div class="term-usage">Promotional enhanced odds feature (KTO branding term)</div>
+      </div>
+      <div class="term-card">
+        <div class="term-pt">apostas ao vivo</div>
+        <div class="term-en">live betting / in-play</div>
+        <div class="term-usage">In-play wagering — mentioned as feature differentiator</div>
+      </div>
+      <div class="term-card">
+        <div class="term-pt">jogo responsável</div>
+        <div class="term-en">responsible gambling</div>
+        <div class="term-usage">Mandatory section label per Law 14.790/2023</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFLICT -->
+  <div class="section">
+    <div class="section-title">Resolved Conflicts</div>
+    <div class="conflict-banner">
+      <h4>⚠️ PIX Withdrawal Speed — Marketing vs. Reality</h4>
+      <p><strong>Source 9 (Onefootball):</strong> Operators marketed with "Saque na hora" (instant withdrawal) as a key trust signal.<br/>
+      <strong>Market Skill Data:</strong> PIX withdrawal delays are the #1 complaint on ReclameAQUI — real user experience frequently contradicts marketing claims.</p>
+    </div>
+    <div class="conflict-resolution">
+      <strong>✅ Resolution:</strong> PIX withdrawal time is confirmed as a HIGH-PRIORITY subject. Cover it prominently via a per-operator comparison table with verified SLAs. Do NOT use "instant" or "saque na hora" as an unqualified claim. Frame as "up to X minutes" per operator. Address the marketing vs. reality gap directly in editorial copy to build trust.
+    </div>
+  </div>
+
+  <!-- CRAWL STATUS -->
+  <div class="section">
+    <div class="section-title">Crawl Status</div>
+    <div class="crawl-grid">
+      <div class="crawl-item">
+        <div class="crawl-icon">✅</div>
+        <div class="crawl-body">
+          <div class="crawl-id">Source 1</div>
+          <div class="crawl-url">sites-de-apostas.net</div>
+          <div class="crawl-note">40+ operators. 99/100 rating cards. Tipster profiles.</div>
+        </div>
+      </div>
+      <div class="crawl-item">
+        <div class="crawl-icon">✅</div>
+        <div class="crawl-body">
+          <div class="crawl-id">Source 2</div>
+          <div class="crawl-url">gazetaesportiva.com/apostas</div>
+          <div class="crawl-note">Redirected from HTTPS. 3 featured operators with star ratings.</div>
+        </div>
+      </div>
+      <div class="crawl-item">
+        <div class="crawl-icon">✅</div>
+        <div class="crawl-body">
+          <div class="crawl-id">Source 3</div>
+          <div class="crawl-url">metropoles.com/apostas</div>
+          <div class="crawl-note">5 operators. Promo codes BETMETRO, METROVIP. Responsible gambling prominent.</div>
+        </div>
+      </div>
+      <div class="crawl-item">
+        <div class="crawl-icon">❌</div>
+        <div class="crawl-body">
+          <div class="crawl-id">Source 4</div>
+          <div class="crawl-url">lance.com.br/apostas</div>
+          <div class="crawl-err">HTTP_ERROR_404 — Both www and non-www variants returned 404. Page may have moved or been unpublished.</div>
+        </div>
+      </div>
+      <div class="crawl-item">
+        <div class="crawl-icon">✅</div>
+        <div class="crawl-body">
+          <div class="crawl-id">Source 5</div>
+          <div class="crawl-url">trivela.com.br/apostas</div>
+          <div class="crawl-note">14+ operators. GPWA certification. Referral codes TRVMAX, VIP365. March 2026 rankings.</div>
+        </div>
+      </div>
+      <div class="crawl-item">
+        <div class="crawl-icon">❌</div>
+        <div class="crawl-body">
+          <div class="crawl-id">Source 6</div>
+          <div class="crawl-url">reclameaqui.com.br — Betano</div>
+          <div class="crawl-err">STRUCTURAL_BLOCK (403) — ReclameAQUI blocks automated access. Sentiment sourced from skill FAQ seeds.</div>
+        </div>
+      </div>
+      <div class="crawl-item">
+        <div class="crawl-icon">❌</div>
+        <div class="crawl-body">
+          <div class="crawl-id">Source 7</div>
+          <div class="crawl-url">reddit.com/r/apostasesportivas</div>
+          <div class="crawl-err">STRUCTURAL_BLOCK — Reddit blocks Claude Code fetch. Sentiment sourced from skill FAQ seeds.</div>
+        </div>
+      </div>
+      <div class="crawl-item">
+        <div class="crawl-icon">❌</div>
+        <div class="crawl-body">
+          <div class="crawl-id">Source 8</div>
+          <div class="crawl-url">365scores.com/pt-br/apostas</div>
+          <div class="crawl-err">EMPTY_BODY — JS-rendered SPA. No content extractable without headless browser.</div>
+        </div>
+      </div>
+      <div class="crawl-item">
+        <div class="crawl-icon">✅</div>
+        <div class="crawl-body">
+          <div class="crawl-id">Source 9</div>
+          <div class="crawl-url">onefootball.com/pt-br/apostas</div>
+          <div class="crawl-note">23 operators with SPA licence numbers. Full comparison table. Best widget coverage of all sources.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Page Factory V2 &nbsp;·&nbsp; Market Research Agent &nbsp;·&nbsp; Run 2026-04-16T105510Z &nbsp;·&nbsp; Status: Approved
+</div>
+
+</body>
+</html>

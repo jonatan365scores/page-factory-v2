@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Market Research Agent — Process Flow</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0f172a;
+      --ink:    #1e293b;
+      --mid:    #475569;
+      --muted:  #94a3b8;
+      --border: #e2e8f0;
+      --bg:     #f8fafc;
+      --white:  #ffffff;
+      --blue:   #3b82f6;
+      --indigo: #6366f1;
+      --teal:   #14b8a6;
+      --amber:  #f59e0b;
+      --green:  #22c55e;
+      --red:    #ef4444;
+      --purple: #a855f7;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* ── HERO HEADER ── */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f3460 100%);
+      padding: 56px 48px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(99,102,241,0.15) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(20,184,166,0.1) 0%, transparent 50%);
+    }
+    .hero-inner { position: relative; max-width: 900px; }
+    .hero-eyebrow {
+      font-size: 11px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: #818cf8; margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: 38px; font-weight: 800; color: #fff;
+      line-height: 1.15; margin-bottom: 14px;
+    }
+    .hero h1 span { color: #818cf8; }
+    .hero-desc { font-size: 16px; color: #94a3b8; line-height: 1.7; max-width: 580px; margin-bottom: 28px; }
+    .hero-chips { display: flex; gap: 10px; flex-wrap: wrap; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px; padding: 6px 16px;
+      font-size: 12px; color: #cbd5e1; font-weight: 500;
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .page { max-width: 1100px; margin: 0 auto; padding: 48px 24px 80px; }
+
+    /* ── SECTION LABEL ── */
+    .label {
+      font-size: 10px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 20px;
+    }
+
+    /* ── FLOW PIPELINE ── */
+    .pipeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+      margin-bottom: 64px;
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 0 20px;
+      position: relative;
+    }
+
+    /* vertical line */
+    .step-row:not(:last-child) .step-line {
+      position: absolute;
+      left: 27px;
+      top: 56px;
+      bottom: -1px;
+      width: 2px;
+      background: linear-gradient(to bottom, #334155, #1e293b);
+      z-index: 0;
+    }
+
+    .step-num-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .step-num {
+      width: 56px; height: 56px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    }
+
+    .step-body {
+      padding: 0 0 40px 0;
+    }
+
+    .step-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 20px rgba(0,0,0,0.04);
+      border: 1px solid var(--border);
+      transition: box-shadow 0.2s;
+    }
+    .step-card:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1), 0 12px 40px rgba(0,0,0,0.06);
+    }
+
+    .step-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      margin-bottom: 12px; gap: 12px;
+    }
+    .step-title { font-size: 17px; font-weight: 700; color: var(--navy); }
+    .step-subtitle { font-size: 13px; color: var(--mid); margin-top: 3px; }
+
+    .step-tag {
+      flex-shrink: 0;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.8px;
+      text-transform: uppercase; padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .step-desc {
+      font-size: 13px; color: var(--mid); line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    /* chips inside steps */
+    .chips-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .schip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 12px; border-radius: 8px;
+      font-size: 12px; font-weight: 500;
+    }
+
+    /* inline mini table */
+    .mini-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12px; }
+    .mini-table th { background: #f1f5f9; color: var(--mid); font-weight: 600;
+      padding: 7px 12px; text-align: left; border: 1px solid var(--border); }
+    .mini-table td { padding: 7px 12px; border: 1px solid var(--border); color: var(--ink); vertical-align: top; }
+    .mini-table tr:nth-child(even) td { background: #fafbfc; }
+
+    /* output highlight box */
+    .output-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #22c55e;
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13px; color: #14532d;
+      margin-top: 14px;
+    }
+    .output-box strong { display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; }
+
+    .alert-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #f59e0b;
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13px; color: #78350f;
+      margin-top: 14px;
+    }
+    .alert-box strong { display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; }
+
+    /* ── COLOUR THEMES PER STEP ── */
+    .s1 .step-num { background: linear-gradient(135deg,#6366f1,#818cf8); color:#fff; }
+    .s1 .step-tag { background:#ede9fe; color:#6d28d9; }
+    .s2 .step-num { background: linear-gradient(135deg,#3b82f6,#60a5fa); color:#fff; }
+    .s2 .step-tag { background:#dbeafe; color:#1d4ed8; }
+    .s3 .step-num { background: linear-gradient(135deg,#14b8a6,#2dd4bf); color:#fff; }
+    .s3 .step-tag { background:#ccfbf1; color:#0f766e; }
+    .s4 .step-num { background: linear-gradient(135deg,#a855f7,#c084fc); color:#fff; }
+    .s4 .step-tag { background:#f3e8ff; color:#7e22ce; }
+    .s5 .step-num { background: linear-gradient(135deg,#f59e0b,#fbbf24); color:#fff; }
+    .s5 .step-tag { background:#fef3c7; color:#92400e; }
+    .s6 .step-num { background: linear-gradient(135deg,#22c55e,#4ade80); color:#fff; }
+    .s6 .step-tag { background:#dcfce7; color:#166534; }
+
+    /* ── 3-LAYER ANALYSIS CARDS ── */
+    .layers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+    @media (max-width: 720px) { .layers-grid { grid-template-columns: 1fr; } }
+
+    .layer-card {
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+    .layer-icon { font-size: 24px; margin-bottom: 10px; }
+    .layer-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .layer-desc  { font-size: 12px; color: var(--mid); line-height: 1.6; }
+    .layer-pill  { display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 600;
+      padding: 3px 10px; border-radius: 6px; }
+
+    .lc1 { background: #f8f7ff; border-color: #c4b5fd; }
+    .lc1 .layer-title { color: #6d28d9; }
+    .lc1 .layer-pill  { background: #ede9fe; color: #6d28d9; }
+
+    .lc2 { background: #f0f9ff; border-color: #bae6fd; }
+    .lc2 .layer-title { color: #0369a1; }
+    .lc2 .layer-pill  { background: #e0f2fe; color: #0369a1; }
+
+    .lc3 { background: #f0fdfa; border-color: #99f6e4; }
+    .lc3 .layer-title { color: #0f766e; }
+    .lc3 .layer-pill  { background: #ccfbf1; color: #0f766e; }
+
+    /* ── HITL VISUAL ── */
+    .hitl-wrap {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 16px;
+      align-items: center;
+      margin-top: 16px;
+    }
+    @media (max-width: 640px) {
+      .hitl-wrap { grid-template-columns: 1fr; }
+      .hitl-arrow { transform: rotate(90deg); }
+    }
+    .hitl-box {
+      border-radius: 12px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .hitl-box h4 { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+    .hitl-box ul { padding-left: 16px; color: var(--mid); line-height: 1.8; }
+    .hitl-agent { background: #f8f7ff; border-color: #c4b5fd; }
+    .hitl-human { background: #fff7ed; border-color: #fed7aa; }
+    .hitl-arrow {
+      text-align: center; font-size: 28px; color: var(--muted);
+      display: flex; flex-direction: column; gap: 4px; align-items: center;
+    }
+    .hitl-arrow span { font-size: 10px; color: var(--muted); font-weight: 500; }
+
+    /* ── OUTPUT GRID ── */
+    .output-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .out-card {
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid;
+    }
+    .out-card .out-icon { font-size: 26px; margin-bottom: 10px; }
+    .out-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .out-card p  { font-size: 12px; color: var(--mid); line-height: 1.6; }
+
+    .oc1 { background: #f0fdf4; border-color: #bbf7d0; }
+    .oc1 h4 { color: #15803d; }
+    .oc2 { background: #eff6ff; border-color: #bfdbfe; }
+    .oc2 h4 { color: #1d4ed8; }
+    .oc3 { background: #fdf4ff; border-color: #e9d5ff; }
+    .oc3 h4 { color: #7e22ce; }
+
+    /* ── KEY PRINCIPLES ── */
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 64px;
+    }
+    .principle {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .principle .p-icon { font-size: 22px; margin-bottom: 8px; }
+    .principle h4 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+    .principle p  { font-size: 12px; color: var(--mid); line-height: 1.6; }
+
+    /* ── FOOTER ── */
+    .footer {
+      text-align: center; padding: 24px;
+      font-size: 12px; color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* divider */
+    .divider { height: 1px; background: var(--border); margin: 48px 0; }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Page Factory V2 &nbsp;·&nbsp; Agent Architecture</div>
+    <h1>Market Research<br/><span>Agent Flow</span></h1>
+    <p class="hero-desc">An autonomous competitive intelligence agent that scrapes live competitor sites, analyses the market in three layers, and delivers a human-approved research brief — ready for downstream content and product workflows.</p>
+    <div class="hero-chips">
+      <div class="chip">🤖 Claude Opus Model</div>
+      <div class="chip">🌐 Live Web Scraping</div>
+      <div class="chip">🧠 3-Layer Analysis</div>
+      <div class="chip">🔒 Human Approval Gate</div>
+      <div class="chip">📦 Structured JSON Output</div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- KEY PRINCIPLES -->
+  <div class="label">Design Principles</div>
+  <div class="principles">
+    <div class="principle">
+      <div class="p-icon">🔢</div>
+      <h4>Source Attribution</h4>
+      <p>Every finding traces back to a numbered source. No unattributed data ever reaches the output.</p>
+    </div>
+    <div class="principle">
+      <div class="p-icon">⚡</div>
+      <h4>2-Strike Rule</h4>
+      <p>Each URL gets two fetch attempts. Failures are logged with a type code — analysis continues gracefully.</p>
+    </div>
+    <div class="principle">
+      <div class="p-icon">⚠️</div>
+      <h4>Conflict Surfacing</h4>
+      <p>When sources disagree, both claims are preserved and flagged for human review. The agent never resolves conflicts autonomously.</p>
+    </div>
+    <div class="principle">
+      <div class="p-icon">🛑</div>
+      <h4>Human in the Loop</h4>
+      <p>Nothing is finalised until a human explicitly approves. The agent drafts, presents, waits.</p>
+    </div>
+    <div class="principle">
+      <div class="p-icon">🌍</div>
+      <h4>Entity Protection</h4>
+      <p>Brand names, local payment methods, and regulatory bodies are preserved in their original language. Never normalised.</p>
+    </div>
+  </div>
+
+  <!-- PIPELINE -->
+  <div class="label">Agent Process — Step by Step</div>
+  <div class="pipeline">
+
+    <!-- STEP 1 -->
+    <div class="step-row s1">
+      <div class="step-line"></div>
+      <div class="step-num-wrap">
+        <div class="step-num">1</div>
+      </div>
+      <div class="step-body">
+        <div class="step-card">
+          <div class="step-header">
+            <div>
+              <div class="step-title">Inputs &amp; Source Discovery</div>
+              <div class="step-subtitle">Define the research scope</div>
+            </div>
+            <div class="step-tag">Setup</div>
+          </div>
+          <div class="step-desc">
+            The agent receives three inputs: the target <strong>location</strong>, the <strong>page intent</strong>, and the <strong>workspace directory</strong>. It then resolves competitor affiliate URLs and forum sources — loading them from market skill knowledge if available, or prompting the user if the market is new.
+          </div>
+          <div class="chips-row">
+            <div class="schip" style="background:#ede9fe;color:#6d28d9">📍 Location</div>
+            <div class="schip" style="background:#ede9fe;color:#6d28d9">🎯 Page Intent</div>
+            <div class="schip" style="background:#ede9fe;color:#6d28d9">📁 Workspace Dir</div>
+            <div class="schip" style="background:#f1f5f9;color:#475569">brazil-betting-market skill</div>
+          </div>
+          <div class="output-box">
+            <strong>Output</strong>
+            A numbered Source Legend — every URL assigned a unique integer ID before any scraping begins.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step-row s2">
+      <div class="step-line"></div>
+      <div class="step-num-wrap">
+        <div class="step-num">2</div>
+      </div>
+      <div class="step-body">
+        <div class="step-card">
+          <div class="step-header">
+            <div>
+              <div class="step-title">Web Scraping</div>
+              <div class="step-subtitle">Live competitor &amp; forum data ingestion</div>
+            </div>
+            <div class="step-tag">Data Collection</div>
+          </div>
+          <div class="step-desc">
+            The agent fetches every source URL — affiliate sites first, then sentiment forums. Each URL gets two attempts. Successfully loaded pages are de-noised (navigation, footers, ads, and legal boilerplate stripped) to extract clean editorial content. Blocked or failed sources are logged and skipped gracefully.
+          </div>
+          <table class="mini-table">
+            <thead>
+              <tr><th>Outcome</th><th>Status Code</th><th>Handling</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>✅ Content extracted</td><td>success</td><td>Parsed and stored for analysis</td></tr>
+              <tr><td>🚫 Hard block / Cloudflare</td><td>STRUCTURAL_BLOCK</td><td>Log, skip, use skill fallback</td></tr>
+              <tr><td>❌ Page not found</td><td>HTTP_ERROR_404</td><td>Log both attempts, skip</td></tr>
+              <tr><td>⬜ JS-rendered, no content</td><td>EMPTY_BODY</td><td>Log, skip (headless browser needed)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step-row s3">
+      <div class="step-line"></div>
+      <div class="step-num-wrap">
+        <div class="step-num">3</div>
+      </div>
+      <div class="step-body">
+        <div class="step-card">
+          <div class="step-header">
+            <div>
+              <div class="step-title">3-Layer Analysis Engine</div>
+              <div class="step-subtitle">Competitive intelligence synthesis</div>
+            </div>
+            <div class="step-tag">Analysis</div>
+          </div>
+          <div class="step-desc">
+            The core intelligence engine runs three analysis passes against all successfully scraped content. Every finding carries a <code>found_in</code> array of source IDs — no unattributed claims.
+          </div>
+          <div class="layers-grid">
+            <div class="layer-card lc1">
+              <div class="layer-icon">🔍</div>
+              <div class="layer-title">Layer 1 — Affiliate Gap</div>
+              <div class="layer-desc">Extracts features, bonus types, UX patterns, and trust signals from each competitor. Scores saturation (how many competitors use each feature) and surfaces edge opportunities where competitors are weak.</div>
+              <div class="layer-pill">Saturation scoring X/N</div>
+            </div>
+            <div class="layer-card lc2">
+              <div class="layer-icon">🗺️</div>
+              <div class="layer-title">Layer 2 — IA Mapping</div>
+              <div class="layer-desc">Maps mandatory data points for the page intent — local payment methods, regulatory requirements, KYC friction, user motivation signals. Classifies each as REGULATORY, TRUST_SIGNAL, USER_PRIORITY, or COMPETITIVE_NORM.</div>
+              <div class="layer-pill">Compliance guardrails</div>
+            </div>
+            <div class="layer-card lc3">
+              <div class="layer-icon">💬</div>
+              <div class="layer-title">Layer 3 — Sentiment</div>
+              <div class="layer-desc">Cross-references competitor topics against real user questions from forums and review sites. Classifies each question as COVERED, UNCOVERED OPPORTUNITY, or CONTRADICTS COMPETITOR. Extracts local slang and terminology.</div>
+              <div class="layer-pill">User voice validation</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step-row s4">
+      <div class="step-line"></div>
+      <div class="step-num-wrap">
+        <div class="step-num">4</div>
+      </div>
+      <div class="step-body">
+        <div class="step-card">
+          <div class="step-header">
+            <div>
+              <div class="step-title">Draft JSON Written</div>
+              <div class="step-subtitle">Structured machine-readable output</div>
+            </div>
+            <div class="step-tag">Draft</div>
+          </div>
+          <div class="step-desc">
+            Immediately after analysis, the agent writes a draft <strong>market_intelligence_report.json</strong> to the workspace. It is marked <code>"status": "draft"</code> — it is never treated as final until human approval. The schema is the single source of truth consumed by all downstream agents.
+          </div>
+          <table class="mini-table">
+            <thead><tr><th>JSON Section</th><th>Contents</th></tr></thead>
+            <tbody>
+              <tr><td><code>source_legend</code></td><td>Integer ID → URL mapping for every source</td></tr>
+              <tr><td><code>scraping_results</code></td><td>Per-source status, failure type, and notes</td></tr>
+              <tr><td><code>compliance_requirements</code></td><td>Regulatory obligations with legal references</td></tr>
+              <tr><td><code>conversion_drivers</code></td><td>Features ranked by competitor saturation</td></tr>
+              <tr><td><code>must_have_widgets</code></td><td>UI/UX widget recommendations with rationale</td></tr>
+              <tr><td><code>search_intent</code></td><td>Primary user motivation summary</td></tr>
+              <tr><td><code>pain_points</code></td><td>User FAQ clusters, classified by coverage</td></tr>
+              <tr><td><code>key_terms</code></td><td>Local language and slang with usage guidance</td></tr>
+              <tr><td><code>conflicts</code></td><td>Opposing claims flagged for human resolution</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step-row s5">
+      <div class="step-line"></div>
+      <div class="step-num-wrap">
+        <div class="step-num">5</div>
+      </div>
+      <div class="step-body">
+        <div class="step-card">
+          <div class="step-header">
+            <div>
+              <div class="step-title">Human Approval Gate</div>
+              <div class="step-subtitle">The control point — human judgment overrides automation</div>
+            </div>
+            <div class="step-tag" style="background:#fef3c7;color:#92400e;">⏸ HITL</div>
+          </div>
+          <div class="step-desc">
+            The agent pauses and presents a full in-chat summary of its findings. No data is finalised until a human explicitly approves. Any conflicts flagged during analysis <strong>must</strong> be resolved before approval is accepted.
+          </div>
+          <div class="hitl-wrap">
+            <div class="hitl-box hitl-agent">
+              <h4>🤖 Agent presents</h4>
+              <ul>
+                <li>Crawl status per source</li>
+                <li>Compliance requirements</li>
+                <li>Conversion drivers + saturation</li>
+                <li>Must-have widgets</li>
+                <li>Uncovered FAQ opportunities</li>
+                <li>Conflicts requiring resolution</li>
+              </ul>
+            </div>
+            <div class="hitl-arrow">
+              <div>←→</div>
+              <span>Iterates until<br/>approved</span>
+            </div>
+            <div class="hitl-box hitl-human">
+              <h4>🧑‍💼 Human can</h4>
+              <ul>
+                <li>Approve as-is</li>
+                <li>Request edits or additions</li>
+                <li>Resolve flagged conflicts</li>
+                <li>Override any finding</li>
+                <li>Reject and restart</li>
+              </ul>
+            </div>
+          </div>
+          <div class="alert-box">
+            <strong>Gate Rule</strong>
+            The final JSON is never written until the human types "approve". The loop continues as long as there are unresolved conflicts or outstanding edit requests.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 6 -->
+    <div class="step-row s6">
+      <div class="step-num-wrap">
+        <div class="step-num">6</div>
+      </div>
+      <div class="step-body">
+        <div class="step-card">
+          <div class="step-header">
+            <div>
+              <div class="step-title">Final Output — Approved Report</div>
+              <div class="step-subtitle">Downstream-ready intelligence brief</div>
+            </div>
+            <div class="step-tag">Complete</div>
+          </div>
+          <div class="step-desc">
+            Once approved, the JSON is overwritten with <code>"status": "approved"</code> and all human-applied edits. Two human-readable reports are generated. The approved JSON becomes the canonical input for all downstream agents.
+          </div>
+          <div class="output-grid">
+            <div class="out-card oc1">
+              <div class="out-icon">📋</div>
+              <h4>market_intelligence_report.json</h4>
+              <p>Machine-readable source of truth. Consumed directly by the Product Specs Agent and Content Creator Agent.</p>
+            </div>
+            <div class="out-card oc2">
+              <div class="out-icon">📊</div>
+              <h4>market_intelligence_report.html</h4>
+              <p>Human-readable visual report with executive summary, tables, and top recommendations for stakeholder review.</p>
+            </div>
+            <div class="out-card oc3">
+              <div class="out-icon">🔀</div>
+              <h4>Downstream Handoff</h4>
+              <p>Product Specs Agent and Content Creator Agent read the approved JSON to generate page structure and editorial briefs.</p>
+            </div>
+          </div>
+          <div class="output-box" style="margin-top:16px;">
+            <strong>Completion Summary</strong>
+            Sources scraped &nbsp;·&nbsp; Conflicts resolved &nbsp;·&nbsp; Edge opportunities identified &nbsp;·&nbsp; FAQ clusters captured &nbsp;·&nbsp; Full path to approved output
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /pipeline -->
+
+</div><!-- /page -->
+
+<div class="footer">
+  Page Factory V2 &nbsp;·&nbsp; Market Research Agent &nbsp;·&nbsp; Architecture Overview
+</div>
+
+</body>
+</html>

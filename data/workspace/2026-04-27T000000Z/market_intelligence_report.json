@@ -1,0 +1,394 @@
+{
+  "status": "draft",
+  "run_id": "2026-04-27T000000Z",
+  "market_intent": "Best betting sites in Brazil",
+  "location": "Brazil",
+  "source_legend": {
+    "1": "https://sites-de-apostas.net/",
+    "2": "http://www.gazetaesportiva.com/apostas/",
+    "3": "https://metropoles.com/apostas/",
+    "4": "https://lance.com.br/apostas/",
+    "5": "https://trivela.com.br/apostas/",
+    "6": "https://www.reddit.com/r/apostasonline/",
+    "7": "https://365scores.com/pt-br/apostas",
+    "8": "https://onefootball.com/pt-br/apostas"
+  },
+  "scraping_results": [
+    {
+      "source_id": 1,
+      "url": "https://sites-de-apostas.net/",
+      "status": "success",
+      "failure_type": null
+    },
+    {
+      "source_id": 2,
+      "url": "http://www.gazetaesportiva.com/apostas/",
+      "status": "success",
+      "failure_type": null
+    },
+    {
+      "source_id": 3,
+      "url": "https://metropoles.com/apostas/",
+      "status": "success",
+      "failure_type": null
+    },
+    {
+      "source_id": 4,
+      "url": "https://lance.com.br/apostas/",
+      "status": "failed_after_2_tries",
+      "failure_type": "HTTP_ERROR_404"
+    },
+    {
+      "source_id": 5,
+      "url": "https://trivela.com.br/apostas/",
+      "status": "success",
+      "failure_type": null
+    },
+    {
+      "source_id": 6,
+      "url": "https://www.reddit.com/r/apostasonline/",
+      "status": "failed_after_2_tries",
+      "failure_type": "STRUCTURAL_BLOCK",
+      "supplemented_via": "WebSearch (ReclameAQUI complaint aggregations + Brazilian betting forum coverage)"
+    },
+    {
+      "source_id": 7,
+      "url": "https://365scores.com/pt-br/apostas",
+      "status": "failed_after_2_tries",
+      "failure_type": "EMPTY_BODY",
+      "note": "Fetch returned only a single nav link element with no editorial body — page is a client-rendered SPA shell from the fetcher's perspective."
+    },
+    {
+      "source_id": 8,
+      "url": "https://onefootball.com/pt-br/apostas",
+      "status": "success",
+      "failure_type": null
+    }
+  ],
+  "successful_crawl_count_affiliates": 5,
+  "consolidated_specs": {
+    "compliance_requirements": [
+      {
+        "item": "Operator must hold authorization under Lei 14.790/2023 (Ministério da Fazenda / Secretaria de Prêmios e Apostas - SPA/MF)",
+        "found_in": [1, 2, 8],
+        "type": "REGULATORY",
+        "requires_human_review": false
+      },
+      {
+        "item": "Display operator CNPJ (Brazilian company tax ID) and regulatory grant number (e.g. Portaria SPA/MF format like '322/2025')",
+        "found_in": [2],
+        "type": "REGULATORY",
+        "requires_human_review": false
+      },
+      {
+        "item": "18+ age-gate messaging on every operator listing and across the page",
+        "found_in": [1, 2, 3, 5, 8],
+        "type": "REGULATORY",
+        "requires_human_review": false
+      },
+      {
+        "item": "Responsible gambling section with helpline link (Jogadores Anônimos most common; IBJR, GamblingTherapy.org also referenced)",
+        "found_in": [1, 2, 3, 5, 8],
+        "type": "REGULATORY",
+        "requires_human_review": false
+      },
+      {
+        "item": "Affiliate disclosure / editorial independence statement",
+        "found_in": [5, 8],
+        "type": "REGULATORY",
+        "requires_human_review": false
+      },
+      {
+        "item": "Tax disclosure on net winnings (15% sobre prêmios líquidos under 'lei das bets')",
+        "found_in": [5],
+        "type": "REGULATORY",
+        "requires_human_review": false
+      },
+      {
+        "item": "Self-exclusion ('autoexclusão') explanation",
+        "found_in": [5],
+        "type": "REGULATORY",
+        "requires_human_review": false
+      },
+      {
+        "item": "SSL/HTTPS encryption disclosure as security trust signal",
+        "found_in": [1, 2, 8],
+        "type": "TRUST_SIGNAL",
+        "requires_human_review": false
+      }
+    ],
+    "conversion_drivers": [
+      {
+        "item": "Pix as primary deposit/withdrawal method (instantâneo, gratuito)",
+        "found_in": [1, 2, 5, 8],
+        "saturation": "4/5"
+      },
+      {
+        "item": "Operator ranking/comparison table with numeric or star score (e.g. '99/100', '4.9/5')",
+        "found_in": [1, 2, 3],
+        "saturation": "3/5"
+      },
+      {
+        "item": "Per-operator review pages ('Análise') accessible from ranking row",
+        "found_in": [1, 2, 3, 5],
+        "saturation": "4/5"
+      },
+      {
+        "item": "Promotional codes (códigos promocionais / códigos de indicação) as conversion lever",
+        "found_in": [3, 5],
+        "saturation": "2/5"
+      },
+      {
+        "item": "Cashback as a distinct bonus topic",
+        "found_in": [1, 2, 5],
+        "saturation": "3/5"
+      },
+      {
+        "item": "Freebet / 'aposta grátis' as a distinct bonus topic",
+        "found_in": [1, 5],
+        "saturation": "2/5"
+      },
+      {
+        "item": "Odds boost / 'odds turbinadas' / 'Múltipla Turbinada' as a distinct bonus topic",
+        "found_in": [1, 3],
+        "saturation": "2/5"
+      },
+      {
+        "item": "Cash Out (early settlement) as a distinct feature topic",
+        "found_in": [1, 2, 8],
+        "saturation": "3/5"
+      },
+      {
+        "item": "Bet Builder / 'Construtor de Apostas' as a distinct feature topic",
+        "found_in": [8],
+        "saturation": "1/5"
+      },
+      {
+        "item": "Live betting / 'Apostas ao Vivo' coverage section",
+        "found_in": [1, 2, 8],
+        "saturation": "3/5"
+      },
+      {
+        "item": "Live streaming inside the betting product",
+        "found_in": [2, 8],
+        "saturation": "2/5"
+      },
+      {
+        "item": "Native Android/iOS app coverage and reviews",
+        "found_in": [1, 2, 3],
+        "saturation": "3/5"
+      },
+      {
+        "item": "Dedicated Brasileirão / Copa Libertadores / Copa do Brasil league coverage hubs",
+        "found_in": [1, 2, 5, 8],
+        "saturation": "4/5"
+      },
+      {
+        "item": "Daily palpites / prognósticos (free predictions) feed",
+        "found_in": [1, 2, 5, 8],
+        "saturation": "4/5"
+      },
+      {
+        "item": "Casino vertical cross-sell (slots, crash games like Spaceman, live casino)",
+        "found_in": [1, 3],
+        "saturation": "2/5"
+      },
+      {
+        "item": "Editorial expertise badge (e.g. '+150 especialistas', '+10 anos de experiência', '+9k artigos revisados')",
+        "found_in": [2, 8],
+        "saturation": "2/5"
+      },
+      {
+        "item": "Author bios / credited tipsters",
+        "found_in": [1, 2],
+        "saturation": "2/5"
+      },
+      {
+        "item": "Pagamento Antecipado 2 Gols (early payout at 2 goals) as a distinct feature topic",
+        "found_in": [5],
+        "saturation": "1/5"
+      },
+      {
+        "item": "Bet Insurance / 'Aposta sem risco' (referenced generically)",
+        "found_in": [1],
+        "saturation": "1/5"
+      },
+      {
+        "item": "Customer support / 'Atendimento ao Cliente' coverage as a comparison axis",
+        "found_in": [1, 2, 8],
+        "saturation": "3/5"
+      }
+    ],
+    "must_have_widgets": [
+      {
+        "item": "Comparison ranking table with operator logo, numeric score, key feature tag, 'Análise' link, and 'Apostar' / 'Cadastre-se' CTA",
+        "found_in": [1, 2, 3],
+        "rationale": "Saturated UX pattern across 3/5 affiliates and the conventional decision artefact for this intent."
+      },
+      {
+        "item": "Filter chip row by use-case: 'Saque rápido', 'Pix', 'Para iniciantes', 'Maiores odds', 'Novas casas', 'Apostas múltiplas'",
+        "found_in": [1, 5],
+        "rationale": "Trivela uses explicit segmented filters; sites-de-apostas uses descriptor tags. Matches user-priority filtering behaviour."
+      },
+      {
+        "item": "Per-operator card showing CNPJ, Portaria SPA/MF number, 18+ badge, and bonus type label (distinct: Freebet | Cashback | Odds Boost | Bet Insurance)",
+        "found_in": [2],
+        "rationale": "Only Gazeta Esportiva surfaces CNPJ + grant number on operator cards; this is the strongest regulatory trust signal in the set and the spec mandates bonus-type distinction."
+      },
+      {
+        "item": "Live odds / upcoming match widget for Brasileirão and Libertadores with 1/X/2 odds inline",
+        "found_in": [2, 8],
+        "rationale": "Engagement anchor matching #1 user-priority decision driver (football depth); also surfaces operator odds quality at a glance."
+      },
+      {
+        "item": "FAQ schema block answering 'Apostas online são legais no Brasil?', 'Como saber se uma plataforma é confiável?', and 'Quanto tempo demora o saque via Pix?'",
+        "found_in": [1, 2, 8],
+        "rationale": "Saturated FAQ pattern across affiliates; SEO skill mandates FAQPage schema; pain-point triangulation surfaces Pix-saque latency as #1 user concern."
+      },
+      {
+        "item": "Responsible gambling sidebar/footer block with Jogadores Anônimos + CVV 188 link and self-exclusion explanation",
+        "found_in": [1, 2, 3, 5, 8],
+        "rationale": "Universal across all 5 successful affiliate crawls; required by Lei 14.790/2023."
+      }
+    ],
+    "search_intent": {
+      "summary": "Comparison-stage commercial intent: a Brazilian user looking for an operator shortlist filtered by (a) SPA/MF authorization, (b) Pix speed, (c) Brasileirão/Libertadores coverage, (d) post-regulation promo type (freebet / cashback / odds boost — never welcome bonus). Secondary informational intent: legality confirmation under Lei 14.790/2023, KYC expectations, and tax on winnings. Saturated content blocks across competitors: top-N ranking, per-operator analysis links, daily palpites, FAQ. Underserved: Pix-saque latency proof, operator-level ReclameAQUI score, KYC turnaround time disclosure.",
+      "found_in": [1, 2, 3, 5, 8]
+    },
+    "pain_points": [
+      {
+        "question": "Saque via Pix demora ou não é processado",
+        "found_in": [6],
+        "classification": "UNCOVERED_OPPORTUNITY"
+      },
+      {
+        "question": "Pix depositado não creditado na conta da casa de apostas",
+        "found_in": [6],
+        "classification": "UNCOVERED_OPPORTUNITY"
+      },
+      {
+        "question": "Verificação de identidade (KYC) demorada — quanto tempo leva o KYC com CPF na Betano e bet365",
+        "found_in": [6],
+        "classification": "UNCOVERED_OPPORTUNITY"
+      },
+      {
+        "question": "Solicitação repetida de documentos / retenção de fundos sob alegação de duplicidade de conta",
+        "found_in": [6],
+        "classification": "UNCOVERED_OPPORTUNITY"
+      },
+      {
+        "question": "Aposta ganha não creditada e demora na resolução pelo suporte",
+        "found_in": [6],
+        "classification": "UNCOVERED_OPPORTUNITY"
+      },
+      {
+        "question": "Apostas online são legais no Brasil? (Lei 14.790/2023)",
+        "found_in": [1, 2, 8],
+        "classification": "COVERED_BY_COMPETITORS"
+      },
+      {
+        "question": "Como saber se uma casa de apostas é confiável / autorizada",
+        "found_in": [1, 2],
+        "classification": "COVERED_BY_COMPETITORS"
+      },
+      {
+        "question": "Imposto sobre prêmios em apostas (15% sobre prêmios líquidos)",
+        "found_in": [5],
+        "classification": "COVERED_BY_COMPETITORS"
+      },
+      {
+        "question": "Bônus de boas-vindas existe no Brasil?",
+        "found_in": [6],
+        "classification": "CONTRADICTS_COMPETITOR"
+      }
+    ],
+    "key_terms": [
+      {
+        "local_term": "Saque demorado / Pix não caiu",
+        "competitor_equivalent": "Saque rápido (positive framing only)",
+        "found_in": [5, 6]
+      },
+      {
+        "local_term": "KYC / verificação de CPF",
+        "competitor_equivalent": "Cadastro / Verificação de conta",
+        "found_in": [6, 8]
+      },
+      {
+        "local_term": "Casas de apostas / Bets / Bookmakers",
+        "competitor_equivalent": "Casas de apostas, Sites de apostas, Plataformas, Operadores",
+        "found_in": [1, 2, 3, 5, 8]
+      },
+      {
+        "local_term": "Palpites",
+        "competitor_equivalent": "Prognósticos, Dicas",
+        "found_in": [1, 2, 5, 8]
+      },
+      {
+        "local_term": "Aposta grátis / Freebet",
+        "competitor_equivalent": "Bônus, Aposta grátis",
+        "found_in": [1, 5]
+      },
+      {
+        "local_term": "Bônus de boas-vindas (banido sob Lei 14.790/2023)",
+        "competitor_equivalent": "Cashback, Odds turbinadas, Aposta grátis (substitutos legais)",
+        "found_in": [1, 2, 5]
+      },
+      {
+        "local_term": "Reclame Aqui (reputação)",
+        "competitor_equivalent": "Editorial trust score, Avaliação dos especialistas",
+        "found_in": [6]
+      },
+      {
+        "local_term": "SPA/MF, Portaria, Lei 14.790/2023",
+        "competitor_equivalent": "Bets autorizadas, licença do governo, Ministério da Fazenda, SIGAP",
+        "found_in": [1, 2, 8]
+      },
+      {
+        "local_term": "Cash Out",
+        "competitor_equivalent": "Cash Out / Encerramento antecipado",
+        "found_in": [1, 2, 8]
+      },
+      {
+        "local_term": "Construtor de Apostas / Bet Builder",
+        "competitor_equivalent": "Construtor de Apostas, Bet Builder",
+        "found_in": [8]
+      },
+      {
+        "local_term": "Apostas ao vivo",
+        "competitor_equivalent": "Apostas ao Vivo, In-play, Live betting",
+        "found_in": [1, 2, 8]
+      },
+      {
+        "local_term": "Odds turbinadas / Múltipla Turbinada",
+        "competitor_equivalent": "Odds Boost",
+        "found_in": [1, 3]
+      }
+    ]
+  },
+  "conflicts": [
+    {
+      "topic": "Cartão de crédito como método de pagamento",
+      "source_id_a": 1,
+      "claim_a": "'não é permitido usar cartão de crédito' — listed as prohibited under current regulation.",
+      "source_id_b": 2,
+      "claim_b": "Lists 'Credit cards' under payment methods (noted as unavailable post-regulation), but also lists 'Debit cards' as available — phrasing leaves credit-card status ambiguous on the page.",
+      "requires_human_review": true
+    },
+    {
+      "topic": "Welcome bonus permissibility",
+      "source_id_a": 2,
+      "claim_a": "BetBoom listed with 'Aposte 30 receba 30' (deposit-match-style structure resembling a welcome offer).",
+      "source_id_b": 1,
+      "claim_b": "Frames post-regulation promo landscape around freebet / cashback / odds boost only, consistent with the welcome-bonus prohibition under Lei 14.790/2023.",
+      "requires_human_review": true
+    },
+    {
+      "topic": "Regulatory body naming",
+      "source_id_a": 1,
+      "claim_a": "Cites 'Sistema de Gestão de Apostas (SIGAP)' and 'Secretaria de Prêmios e Apostas' under 'Ministério da Fazenda'.",
+      "source_id_b": 8,
+      "claim_b": "References only 'Lei Nº 14.790' and 'plataformas devidamente licenciadas' without naming SPA/MF or SIGAP. No factual conflict, but inconsistent body naming may warrant a single canonical label.",
+      "requires_human_review": false
+    }
+  ]
+}
