@@ -26,7 +26,8 @@ Core logic: **Scrape Competitors → Synthesise Needs → Bridge Specs & Content
 3. **2-Strike Rule.** Attempt each URL twice. If both attempts fail, log `"status": "failed_after_2_tries"` in `scraping_results`. Continue with remaining URLs.
 4. **Attribution on every claim.** Every feature, insight, compliance requirement, or content hook in `consolidated_specs` must include a `found_in` array. No unattributed data.
 5. **Conflict flag.** If two sources provide conflicting regulatory or licence data, set `"requires_human_review": true` on that item. Do NOT resolve the conflict — surface both claims.
-6. **HITL gate.** Write a draft JSON immediately after analysis. No data is finalised until a human explicitly approves it.
+6. **Regulatory auto-resolution.** Before the HITL gate, check every conflict with `"requires_human_review": true` against the regulations in the loaded market skill. If the conflicting claim directly contradicts a known regulation (e.g. a source claims welcome bonuses are offered in a market where they are prohibited), auto-resolve: set `"requires_human_review": false`, set `"auto_resolved": true`, and populate `"resolution"` with the relevant regulation text from the skill. The conflict must still appear in the report under **Auto-resolved (Regulatory)** — visible but not blocking approval.
+7. **HITL gate.** Write a draft JSON immediately after analysis. No data is finalised until a human explicitly approves it.
 
 ---
 
@@ -37,6 +38,16 @@ Received from the invoking command:
 1. **`{location}`** — target market (e.g. `Brazil`)
 2. **`{page_intent}`** — *(optional)* textual goal for the page (e.g. `"Best betting sites for football in Brazil"`). If passed as `"(none)"`, operate in **broad discovery mode** (see below).
 3. **`{workspace_dir}`** — absolute path to this run's output directory (e.g. `data/workspace/2026-04-16T105510Z`)
+4. **`{operator_flags}`** — *(optional)* list of `{ name, note }` pairs pre-flagged by the user. Default: `[]`.
+5. **`{conflict_policy}`** — *(optional)* one of `flag` | `informational` | `suppress`. Controls how non-regulatory, non-safety data discrepancies are handled at the HITL gate. Default: `flag`.
+
+| `{conflict_policy}` value | HITL behaviour for non-regulatory discrepancies |
+|--------------------------|--------------------------------------------------|
+| `flag` *(default)* | Surface in "Conflicts requiring resolution" — blocks approval until resolved |
+| `informational` | Log in JSON and show in "Informational notes" section — does NOT block approval |
+| `suppress` | Log in JSON only — omit from HITL summary entirely |
+
+Regulatory conflicts (Operating Rule 6) are always surfaced in the report regardless of `{conflict_policy}`.
 
 ### Broad discovery mode vs. targeted mode
 
@@ -137,6 +148,7 @@ For each successfully scraped competitor:
 3. Score each topic by frequency: `saturation = "X/N"` where X = count of successful sources mentioning topic, N = `successful_crawl_count`.
 4. Identify **edge opportunities**: topics that ≤1 competitor covers well, or that competitors cover poorly vs. known user priorities from `brazil-betting-market` skill.
 5. Detect **conflicts**: if two or more sources provide directly opposing claims for the same topic, record both claims with their `source_id`s and set `"requires_human_review": true` — do NOT resolve.
+6. **Apply operator flags**: for each operator in `{operator_flags}`, if that operator appears anywhere in the extracted data, inject a conflict entry: `{ "conflict_id": "PRE-FLAGGED", "item": "{operator name} — {note}", "requires_human_review": true, "pre_flagged": true, "human_review_note": "{note}" }`. These appear in the HITL summary under **Pre-flagged — verify before publishing** regardless of `{conflict_policy}`.
 
 #### Layer 2: Information Architecture Mapping
 
@@ -261,10 +273,21 @@ Present a human-readable summary of the draft in-chat:
 | 1  | ... | ✅ OK  |
 | 2  | ... | ❌ FAILED — STRUCTURAL_BLOCK |
 
-**Conflicts requiring resolution** *(must be resolved before approval)*
-| Topic | Source [A] says | Source [B] says |
-|-------|----------------|----------------|
-| ...   | ...            | ...            |
+**Pre-flagged — verify before publishing** *(always shown; does not block approval but must be acknowledged)*
+List all conflicts with `"pre_flagged": true` here.
+
+**Conflicts requiring resolution** *(blocks approval — must be resolved)*
+List all conflicts with `"requires_human_review": true` and `"auto_resolved": false|missing` and `"pre_flagged": false|missing` here.
+Apply `{conflict_policy}` to non-regulatory conflicts:
+- `flag`: include here (blocks approval)
+- `informational`: move to **Informational notes** section below (does not block approval)
+- `suppress`: omit from summary (JSON only)
+
+**Auto-resolved (Regulatory)** *(shown for transparency; does not require action)*
+List all conflicts with `"auto_resolved": true` here, showing the regulation that resolved them.
+
+**Informational notes** *(shown when `{conflict_policy}` is `informational`; does not block approval)*
+List discrepancies downgraded by conflict policy here.
 
 **Layer 1 — Affiliate Gap Analysis**
 *(Per-competitor feature summary, saturation scores, edge opportunities)*
@@ -285,7 +308,8 @@ Present a human-readable summary of the draft in-chat:
 - Do NOT write the final file until the user replies `approve` (case-insensitive).
 - If the user requests edits, apply them to the in-memory data and re-present the updated summary.
 - Repeat until explicit approval is received.
-- If any `conflicts` items have `"requires_human_review": true`, explicitly list them and require the user to resolve each one before approving. Incorporate the resolution into the JSON before finalising.
+- Only conflicts in **Conflicts requiring resolution** block approval. Pre-flagged, auto-resolved, and informational items do not.
+- Incorporate all human resolutions into the JSON before finalising.
 
 ---
 

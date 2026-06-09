@@ -1,0 +1,5 @@
+# Per-run audit outputs
+data/workspace/
+
+# Personal Claude Code permissions (each teammate gets their own)
+.claude/settings.local.json

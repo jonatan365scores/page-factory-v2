@@ -10,9 +10,15 @@ description: Run a competitive market research audit for a target location and o
 ```
 /market-research "Brazil"
 /market-research "Brazil" "Best Bookmakers"
+/market-research "Brazil" "Best Bookmakers" --flag-operators "pixbet: check forced rollover claims"
+/market-research "Brazil" "Best Bookmakers" --conflict-policy informational
 ```
 
 The second argument is a **page type header** — a title that matches one of the headers in `data/WC intent generic -lean version.txt` (e.g. `"Best Bookmakers"`, `"Daily Predictions"`, `"How to Bet"`).
+
+Optional flags:
+- **`--flag-operators "name: note, ..."`** — comma-separated list of operators to pre-flag for human review, with a short reason note (e.g. `"pixbet: check forced rollover claims, betano: verify current promo structure"`).
+- **`--conflict-policy flag|informational|suppress`** — controls how non-regulatory, non-safety data discrepancies are handled at the HITL gate (default: `flag`).
 
 ## What You Do
 
@@ -24,6 +30,8 @@ Extract arguments from the user's command:
 
 - **`{location}`** (required) — the target market, e.g. `"Brazil"`
 - **`{page_type}`** (optional) — a page type header string, e.g. `"Best Bookmakers"`
+- **`{operator_flags}`** (optional) — value of `--flag-operators`, parsed as a list of `name: note` pairs. If omitted, set to `[]`.
+- **`{conflict_policy}`** (optional) — value of `--conflict-policy`. Must be one of `flag`, `informational`, or `suppress`. If omitted, default to `flag`.
 
 If `{location}` was not provided, ask:
 
@@ -60,6 +68,8 @@ Tell the user:
 > Market: `{location}`
 > Page type: `{page_type}` *(or "none — broad discovery mode")*
 > Page intent: `{page_intent}` *(full description resolved from doc, or "broad discovery — no page intent specified")*
+> Operator flags: `{operator_flags}` *(or "none")*
+> Conflict policy: `{conflict_policy}`
 > Output will be saved to: `data/workspace/{run-id}/market_intelligence_report.json`
 
 ### Step 3: Invoke the market research agent
@@ -69,6 +79,8 @@ Pass control to the `market-research` agent with:
 - `{location}`
 - `{page_intent}` — pass the value if provided, or the string `"(none)"` if omitted
 - `{workspace_dir}` — `data/workspace/{run-id}/`
+- `{operator_flags}` — pass the parsed list, or `[]` if none provided
+- `{conflict_policy}` — pass the value (`flag`, `informational`, or `suppress`)
 
 ### Step 4: Confirm completion
 
